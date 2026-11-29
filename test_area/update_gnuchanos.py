@@ -140,19 +140,57 @@ def canonical_program_list() -> list[str]:
     return programs
 
 
+def local_repository_names(program: str) -> list[str]:
+    if program == "GCL":
+        return ["gcl"]
+    if program == "GnuChanBluetooth":
+        return ["gnuchanbluetooth", "GnuChanBluetooth"]
+    if program == "GnuChanRunner":
+        return ["gnuchanrunner", "GnuChanRunner"]
+    if program == "GnuChanSettings":
+        return ["gnuchansettings", "GnuChanSettings"]
+    if program == "GnuChanSound":
+        return ["gnuchansound", "Gnuchansound", "GnuChanSound"]
+    if program == "GnuChanTop":
+        return ["gnuchantop", "Gnuchantop", "GnuChanTop"]
+    return [program]
+
+
+def find_local_repository(program: str, candidates: tuple[str, ...]) -> Path | None:
+    for repository in local_repository_names(program):
+        root = DOCUMENTS / repository
+        if root.is_dir() and any((root / candidate).is_file() for candidate in candidates):
+            return root
+    return None
+
+
 def validate_local_repositories(programs: list[str]) -> None:
     missing: list[str] = []
+    install_entrypoints = {
+        "GnuChanGUI": ("setup.py",),
+        "GnuChanBluetooth": ("scripts/install.sh",),
+        "GnuChanSound": ("install.sh",),
+        "GnuChanSoundRecord": ("src/makefile.py",),
+        "GnuChanDesktop": ("install.sh",),
+        "GnuChanFileManager": ("Makefile",),
+        "GnuChanImageViewer": ("Makefile",),
+        "GnuChanWelcome": ("install.sh",),
+        "GnuChanDiskManager": ("makefile.py",),
+        "GnuChanPlymouth": ("makefile.py",),
+    }
     for program in programs:
-        repository = "gcl" if program == "GCL" else program
-        root = DOCUMENTS / repository
-        if not root.is_dir() or not any(
-            (root / candidate).is_file()
-            for candidate in ("src/makefile.py", "makefile.py")
-        ):
-            missing.append(f"{program} ({root})")
+        candidates = install_entrypoints.get(
+            program, ("src/makefile.py", "makefile.py")
+        )
+        root = find_local_repository(program, candidates)
+        if root is None:
+            expected = ", ".join(str(DOCUMENTS / name) for name in local_repository_names(program))
+            missing.append(f"{program} (expected in: {expected})")
     if missing:
-        die("local repositories are missing or incomplete; no network clones are used:\n  "
-            + "\n  ".join(missing))
+        die(
+            "local repositories are missing or incomplete; no network clones are used:\n  "
+            + "\n  ".join(missing)
+        )
 
 
 def update_local_repositories(programs: list[str]) -> None:
@@ -165,11 +203,30 @@ def update_local_repositories(programs: list[str]) -> None:
     })
 
     repositories = [("GnuchanOS", OS_ROOT)]
-    repositories.extend(
-        ("gcl" if program == "GCL" else program,
-         DOCUMENTS / ("gcl" if program == "GCL" else program))
-        for program in programs
-    )
+    for program in programs:
+        candidates = {
+            "GnuChanGUI": ("setup.py",),
+            "GnuChanBluetooth": ("scripts/install.sh",),
+            "GnuChanSound": ("install.sh",),
+            "GnuChanSoundRecord": ("src/makefile.py",),
+            "GnuChanDesktop": ("install.sh",),
+            "GnuChanFileManager": ("Makefile",),
+            "GnuChanImageViewer": ("Makefile",),
+            "GnuChanWelcome": ("install.sh",),
+            "GnuChanDiskManager": ("makefile.py",),
+            "GnuChanPlymouth": ("makefile.py",),
+        }.get(program, ("src/makefile.py", "makefile.py"))
+        root = find_local_repository(program, candidates)
+        if root is None:
+            for name in local_repository_names(program):
+                candidate_root = DOCUMENTS / name
+                if candidate_root.is_dir():
+                    root = candidate_root
+                    break
+        if root is None:
+            root = DOCUMENTS / local_repository_names(program)[0]
+        repositories.append((root.name, root))
+
     for repository, root in repositories:
         if not root.is_dir():
             failures.append(f"{repository}: checkout is missing at {root}")

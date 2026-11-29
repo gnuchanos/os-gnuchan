@@ -38,8 +38,9 @@ for PROGRAM in \
     GnuChanSS GnuChanLockScreen GnuChanNotification GnuChanScreenShoot \
     GnuChanSoftwareCenter GnuChanImageViewer GnuChanTop GnuChanSettings \
     GnuChanWelcome GnuChanSound GnuChanSoundRecord GnuChanDesktop \
-    GnuChanFileManager GnuChanDiskManager GCL GnuChanWM GnuChanPlymouth \
-    GnuChanDM; do
+    GnuChanFileManager GnuChanDiskManager GnuChanLancher GnuChanPlayer \
+    GnuChanVideoEditor GnuChanVideoPlayer GnuChanVideoRecorder GCL \
+    GnuChanWM GnuChanPlymouth GnuChanDM; do
     [ -d "$REPOSITORIES_DIR/$PROGRAM" ] && continue
     for CHECKOUT_NAME in $(checkout_names "$PROGRAM"); do
         CHECKOUT="$OS_ROOT/../$CHECKOUT_NAME"

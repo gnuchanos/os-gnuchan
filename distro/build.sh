@@ -97,6 +97,11 @@ validate_program_repos() {
     GnuChanDesktop
     GnuChanFileManager
     GnuChanDiskManager
+    GnuChanLancher
+    GnuChanPlayer
+    GnuChanVideoEditor
+    GnuChanVideoPlayer
+    GnuChanVideoRecorder
     GCL
     GnuChanWM
     GnuChanPlymouth
@@ -236,7 +241,12 @@ case "$FS_TYPE" in
         say "copying it to $RELOCATE (a Linux filesystem); the ISO is copied back"
         # A unique directory avoids deleting a pre-existing user directory or
         # confusing stale build output with the image produced by this run.
-        tar -C "$OS_ROOT" --exclude=./distro/_build --exclude=./.git -cf - . \
+        tar -C "$OS_ROOT" \
+            --exclude=./distro/_build \
+            --exclude=./.git \
+            --exclude='./distro/tests/.*-work' \
+            --exclude='./distro/tests/.desktop-integration-work' \
+            -cf - . \
             | tar -C "$RELOCATE" -xf -
         sh "$HERE/stage-program-checkouts.sh" "$OS_ROOT" \
             "$RELOCATE/distro/repos"

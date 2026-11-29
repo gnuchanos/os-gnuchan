@@ -99,6 +99,11 @@ GnuChanSoundRecord
 GnuChanDesktop
 GnuChanFileManager
 GnuChanDiskManager
+GnuChanLancher
+GnuChanPlayer
+GnuChanVideoEditor
+GnuChanVideoPlayer
+GnuChanVideoRecorder
 GCL
 GnuChanWM
 GnuChanPlymouth
@@ -167,7 +172,7 @@ if name in {"GnuChanGUI", "GnuChanBluetooth", "GnuChanImageViewer",
     entrypoints = {
         "GnuChanGUI": ("setup.py",),
         "GnuChanBluetooth": ("scripts/install.sh",),
-        "GnuChanImageViewer": ("Makefile",),
+        "GnuChanImageViewer": ("makefile.py", "Makefile"),
         "GnuChanSoundRecord": ("src/makefile.py",),
     }
     if not any((Path(repository) / item).is_file()
@@ -387,11 +392,7 @@ install_one() {
             return $?
             ;;
         GnuChanFileManager)
-            ( cd "$WORK/$name" && make install PREFIX=/usr/local )
-            return $?
-            ;;
-        GnuChanImageViewer)
-            ( cd "$WORK/$name" && make install PREFIX=/usr/local )
+            ( cd "$WORK/$name" && PREFIX=/usr/local python3 ./makefile.py install )
             return $?
             ;;
         GnuChanWelcome)
@@ -489,7 +490,8 @@ main() {
                 GnuChanSoftwareCenter|GnuChanImageViewer|GnuChanBluetooth|\
                 GnuChanSoundRecord|GnuChanTop|GnuChanSettings|\
                 GnuChanWelcome|GnuChanSound|GnuChanDesktop|\
-                GnuChanFileManager|GnuChanDiskManager|GCL|GnuChanGUI|\
+                GnuChanFileManager|GnuChanDiskManager|GnuChanLancher|GnuChanPlayer|\
+                GnuChanVideoEditor|GnuChanVideoPlayer|GnuChanVideoRecorder|GCL|GnuChanGUI|\
                 GnuChanPlymouth|GnuChanWM|GnuChanDM)
                     selected="$selected $requested"
                     ;;

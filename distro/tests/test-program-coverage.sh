@@ -32,6 +32,11 @@ GnuChanSoundRecord
 GnuChanDesktop
 GnuChanFileManager
 GnuChanDiskManager
+GnuChanLancher
+GnuChanPlayer
+GnuChanVideoEditor
+GnuChanVideoPlayer
+GnuChanVideoRecorder
 GCL
 GnuChanWM
 GnuChanPlymouth

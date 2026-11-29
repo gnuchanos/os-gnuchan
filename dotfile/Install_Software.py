@@ -29,7 +29,8 @@ POST_COMMANDS = [
     "sudo systemctl enable --now ssh",
     "sudo apt clean",
     "sudo systemctl enable --now irqbalance",
-    "sudo apt install --reinstall breeze-icon-theme breeze kdenlive-data -y"
+    "sudo apt install --reinstall breeze-icon-theme breeze kdenlive-data -y",
+    "sudo apt install gamemode libgamemode0:i386 libgamemodeauto0:i386 -y",
 ]
 
 

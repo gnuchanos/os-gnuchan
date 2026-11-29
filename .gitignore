@@ -71,4 +71,7 @@ distro/config/includes.chroot/opt/gnuchanos/
 # this one's, and are fetched fresh every time - so nothing about them belongs
 # in this tree's history.
 distro/repos/
+# Transient distro test work directories
+/distro/tests/.desktop-integration-work/
+/distro/tests/.*-work/
 todo.md

@@ -94,8 +94,6 @@ rm -f /etc/systemd/system/getty@tty1.service.d/autologin.conf
 rmdir /etc/systemd/system/getty@tty1.service.d 2>/dev/null || true
 rm -f "$LIVE_HOME/.bash_profile" "$LIVE_HOME/.xinitrc"
 
-log "done"
-
 # --- 5. xdg-desktop-portal autostart — kills GTK startup timeout ----------
 #
 # Without a running xdg-desktop-portal, GTK looks up org.gnome.SessionManager
@@ -122,3 +120,5 @@ EOF
 else
     log "xdg-desktop-portal not found; skipping autostart entry"
 fi
+
+log "done"

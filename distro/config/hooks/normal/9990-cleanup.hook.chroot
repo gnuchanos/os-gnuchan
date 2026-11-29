@@ -89,6 +89,19 @@ grep -Fq '"GnuChanScreenShoot"' \
     { log "ERROR: a GnuChanPlymouth GPU profile is missing"; exit 1; }
 [ -x /usr/local/bin/GnuChanDesktop ] ||
     { log "ERROR: GnuChanDesktop is missing from the finished image"; exit 1; }
+[ -x /usr/local/bin/GnuChanInstall ] ||
+    { log "ERROR: GnuChanInstall is missing from the finished image"; exit 1; }
+[ -x /usr/local/sbin/gnuchanos-install ] ||
+    { log "ERROR: gnuchanos-install is missing from the finished image"; exit 1; }
+[ -x /usr/local/bin/gnuchanos-installer ] ||
+    { log "ERROR: gnuchanos-installer launcher is missing from the finished image"; exit 1; }
+[ -f /usr/share/applications/gnuchanos-installer.desktop ] ||
+    { log "ERROR: the installer desktop entry is missing from the finished image"; exit 1; }
+WM_CONFIG=/home/gnuchanos/.config/GnuChanWM/GnuChanWM.conf
+[ -f "$WM_CONFIG" ] || WM_CONFIG=/home/gnuchanos/.config/GnuChanWM/GnuChanWM.py
+[ -f "$WM_CONFIG" ] &&
+grep -Fq '"gnuchanos-installer"' "$WM_CONFIG" ||
+    { log "ERROR: the installer is not in the live session autostart"; exit 1; }
 [ -x /usr/local/bin/GnuChanWelcome ] ||
     { log "ERROR: GnuChanWelcome is missing from the finished image"; exit 1; }
 [ -x /usr/local/bin/GnuChanImageViewer ] ||
