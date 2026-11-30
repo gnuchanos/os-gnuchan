@@ -153,4 +153,10 @@ EOF
 # system's. Nothing else here touches the boot splash - that is Plymouth's, and
 # its theme is installed by the dotfiles hook.
 
+# Keep the identity guard running in live and installed systems.
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl enable gnuchanos-nameguard.service >/dev/null 2>&1 || true
+    log "enabled gnuchanos-nameguard.service"
+fi
+
 log "done"

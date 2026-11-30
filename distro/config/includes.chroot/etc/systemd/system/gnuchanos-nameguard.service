@@ -1,0 +1,13 @@
+[Unit]
+Description=GnuChanOS identity guard
+After=local-fs.target
+Before=display-manager.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/gnuchanos-nameguard
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
