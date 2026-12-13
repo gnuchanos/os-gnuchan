@@ -223,4 +223,17 @@ if [ -d "$THEME_DST" ] && [ -f "$THEME_CFG" ]; then
     fi
 fi
 
+# --- gfxpayload keep ---------------------------------------------------------
+# Manual menu selection on some UEFI/GPU setups can hang/black-screen after
+# "Loading Linux..." when gfxpayload is not kept. Keep it for live ISO boot.
+if [ -f "$GRUB_DIR/grub.cfg" ] && ! grep -q 'set gfxpayload=keep' "$GRUB_DIR/grub.cfg" 2>/dev/null; then
+    if grep -q '^terminal_output gfxterm' "$GRUB_DIR/grub.cfg" 2>/dev/null; then
+        sed -i '/^terminal_output gfxterm/a set gfxpayload=keep' "$GRUB_DIR/grub.cfg"
+        log "set gfxpayload=keep in grub.cfg"
+    else
+        printf '\nset gfxpayload=keep\n' >> "$GRUB_DIR/grub.cfg"
+        log "appended gfxpayload=keep to grub.cfg"
+    fi
+fi
+
 log "done"

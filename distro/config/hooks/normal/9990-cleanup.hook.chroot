@@ -128,5 +128,9 @@ python3 -c 'import GnuChanGUI' ||
     { log "ERROR: the GnuChanWM session entry is missing"; exit 1; }
 [ -x /home/gnuchanos/.local/bin/gcl ] ||
     { log "ERROR: GCL is missing from the finished image"; exit 1; }
+for runner in run luarun pyrun; do
+    [ -x "/home/gnuchanos/.local/bin/$runner" ] ||
+        { log "ERROR: GCL runner alias '$runner' is missing from the finished image"; exit 1; }
+done
 
 log "done"

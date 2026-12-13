@@ -45,11 +45,112 @@ STAGE="$WORK/config/includes.chroot/opt/gnuchanos"
 # the programs are developed against.
 DISTRIBUTION=trixie
 ARCHITECTURE=amd64
+QEMU=0
+QEMU_ONLY=0
+
+usage() {
+    cat <<'USAGE'
+usage: sudo ./build.sh [--qemu] [--qemu-only] [DISTRO [ARCH]]
+
+  (no args)      build ISO
+  --qemu         build ISO then boot it in QEMU/OVMF
+  --qemu-only    boot existing ISO in QEMU/OVMF (no build)
+  DISTRO ARCH    e.g. bookworm i386
+
+QEMU env: QEMU_MEMORY (default 4096), QEMU_CPUS (default 4), OVMF_CODE/OVMF_VARS
+USAGE
+}
+
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --qemu) QEMU=1; shift ;;
+        --qemu-only) QEMU_ONLY=1; QEMU=1; shift ;;
+        -h|--help) usage; exit 0 ;;
+        --) shift; break ;;
+        -*) die "unknown option: $1" ;;
+        *) break ;;
+    esac
+done
+
+if [ "$#" -ge 1 ]; then DISTRIBUTION="$1"; shift; fi
+if [ "$#" -ge 1 ]; then ARCHITECTURE="$1"; shift; fi
+
+qemu_boot() {
+    iso="$OUTPUT/GnuchanOS-$DISTRIBUTION-$ARCHITECTURE.iso"
+    [ -f "$iso" ] || die "ISO not found: $iso"
+    command -v qemu-system-x86_64 >/dev/null 2>&1 || {
+        [ "$(id -u)" -eq 0 ] || die "qemu-system-x86_64 missing; run as root to auto-install or install qemu-system-x86 ovmf qemu-system-gui"
+        say "Installing QEMU/OVMF"
+        apt-get update -o Acquire::Retries=3
+        apt-get install -y --no-install-recommends qemu-system-x86 qemu-system-gui ovmf
+    }
+    if ! qemu-system-x86_64 -display help 2>&1 | grep -q 'gtk'; then
+        [ "$(id -u)" -eq 0 ] || die "QEMU GTK display missing; run as root or install qemu-system-gui"
+        say "Installing qemu-system-gui"
+        apt-get update -o Acquire::Retries=3
+        apt-get install -y --no-install-recommends qemu-system-gui
+    fi
+    OVMF_CODE="${OVMF_CODE:-}"
+    OVMF_VARS="${OVMF_VARS:-}"
+    for f in /usr/share/OVMF/OVMF_CODE.fd /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/edk2/ovmf/OVMF_CODE.fd; do
+        [ -z "$OVMF_CODE" ] && [ -f "$f" ] && OVMF_CODE="$f"
+    done
+    for f in /usr/share/OVMF/OVMF_VARS.fd /usr/share/OVMF/OVMF_VARS_4M.fd /usr/share/edk2/ovmf/OVMF_VARS.fd; do
+        [ -z "$OVMF_VARS" ] && [ -f "$f" ] && OVMF_VARS="$f"
+    done
+    [ -n "$OVMF_CODE" ] || die "OVMF_CODE not found (install ovmf)"
+    [ -n "$OVMF_VARS" ] || die "OVMF_VARS not found (install ovmf)"
+    mkdir -p "$OUTPUT"
+    cp -n "$OVMF_VARS" "$OUTPUT/OVMF_VARS.fd" 2>/dev/null || true
+    mem="${QEMU_MEMORY:-4096}"
+    cpus="${QEMU_CPUS:-4}"
+    kvm_args=""
+    if [ -e /dev/kvm ]; then
+        kvm_args="-enable-kvm -cpu host"
+    else
+        warn "/dev/kvm not found; using software emulation (slower)"
+    fi
+    display_args=""
+    if qemu-system-x86_64 -display help 2>&1 | grep -q 'gtk'; then
+        display_args="-display gtk"
+    elif qemu-system-x86_64 -display help 2>&1 | grep -q 'sdl'; then
+        display_args="-display sdl"
+    else
+        display_args="-display default"
+    fi
+    audio_args=""
+    if command -v pw-cli >/dev/null 2>&1 && pw-cli info 0 >/dev/null 2>&1; then
+        audio_args="-audiodev pipewire,id=audio -device intel-hda -device hda-duplex,audiodev=audio"
+    elif command -v pactl >/dev/null 2>&1 && pactl info >/dev/null 2>&1; then
+        audio_args="-audiodev pa,id=audio -device intel-hda -device hda-duplex,audiodev=audio"
+    else
+        warn "Audio backend not detected; starting QEMU without audio"
+    fi
+    say "Booting ISO in QEMU (UEFI)"
+    note "ISO: $iso"
+    note "Memory: ${mem}M, CPUs: $cpus"
+    note "Close QEMU window to exit"
+    # shellcheck disable=SC2086
+    qemu-system-x86_64 \
+        -m "$mem" -smp "$cpus" \
+        -machine q35 $kvm_args \
+        -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
+        -drive if=pflash,format=raw,file="$OUTPUT/OVMF_VARS.fd" \
+        -cdrom "$iso" -boot d \
+        -vga virtio $display_args \
+        $audio_args \
+        -netdev user,id=net0 -device virtio-net-pci,netdev=net0
+}
 
 say() { printf '==> %s\n' "$1"; }
 note() { printf '    %s\n' "$1"; }
 warn() { printf '  ! %s\n' "$1" >&2; }
 die() { printf '  ! %s\n' "$1" >&2; exit 1; }
+
+if [ "$QEMU_ONLY" = "1" ]; then
+    qemu_boot
+    exit 0
+fi
 
 # --- early validation ---------------------------------------------------------
 
@@ -96,6 +197,7 @@ validate_program_repos() {
     GnuChanSoundRecord
     GnuChanDesktop
     GnuChanFileManager
+    GnuChanTextEditor
     GnuChanDiskManager
     GnuChanLancher
     GnuChanPlayer
@@ -268,7 +370,11 @@ case "$FS_TYPE" in
         fi
         # Re-run in the copy. The guard variable stops a second relocation if
         # the copy somehow landed on a filesystem that still is not Linux.
-        GNUCHANOS_RELOCATED=1 sh "$RELOCATE/distro/build.sh" || exit $?
+        set -- "$RELOCATE/distro/build.sh"
+        [ "$QEMU" = "1" ] && set -- "$@" --qemu
+        [ "$QEMU_ONLY" = "1" ] && set -- "$@" --qemu-only
+        set -- "$@" "$DISTRIBUTION" "$ARCHITECTURE"
+        GNUCHANOS_RELOCATED=1 sh "$@" || exit $?
         # Put the finished ISO where the person running this expects it. Stream
         # it in bounded chunks to avoid large-file copy allocation failures on
         # WSL's Windows filesystem, verify it, then replace any partial old ISO.
@@ -568,3 +674,7 @@ cp "$IMAGE" "$OUTPUT/GnuchanOS-$DISTRIBUTION-$ARCHITECTURE.iso"
 say "Done"
 note "image: $OUTPUT/GnuchanOS-$DISTRIBUTION-$ARCHITECTURE.iso"
 note "The working tree is $WORK and can be removed with: rm -rf $OUTPUT"
+
+if [ "$QEMU" = "1" ]; then
+    qemu_boot
+fi

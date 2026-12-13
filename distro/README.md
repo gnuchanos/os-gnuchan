@@ -81,6 +81,12 @@ the source tree.
     screen both authenticate through PAM, so `/etc/pam.d/gnuchandm` and
     `/etc/pam.d/gnuchansl` are written by the session hook.
 
+  * **Realtime audio privileges** — Debian does not package Arch's
+    `realtime-privileges`, so the image installs `rtkit`, creates a `realtime`
+    group and grants that group realtime priority and unlimited locked memory
+    through PAM limits. The live and installed user accounts are added to the
+    group.
+
   * **Middle-button scrolling** — removed. The middle mouse button is
     passed through to applications (Blender viewport rotation, browser
     auto-scroll, etc.) without WM or X server interception.
@@ -159,6 +165,15 @@ On a Debian machine with `live-build` installed:
     sudo ./build.sh
 
 The result is `distro/_build/GnuchanOS-trixie-amd64.iso`.
+
+### QEMU test (UEFI)
+
+```bash
+sudo ./build.sh --qemu          # build + boot in QEMU/OVMF
+sudo ./build.sh --qemu-only     # boot existing ISO
+```
+
+`build.sh` auto-installs `qemu-system-x86` and `ovmf` if missing. Uses KVM when available.
 
 The build is long: it fetches Lua, Python and Raylib and compiles every program
 and the language inside the chroot, on top of the usual debootstrap.

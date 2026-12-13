@@ -98,6 +98,7 @@ GnuChanSound
 GnuChanSoundRecord
 GnuChanDesktop
 GnuChanFileManager
+GnuChanTextEditor
 GnuChanDiskManager
 GnuChanLancher
 GnuChanPlayer
@@ -197,14 +198,14 @@ elif name == "GnuChanWifi":
     new = 'temporary = DESKTOP_FILE.with_name(DESKTOP_FILE.name + ".new")'
     replacements = ((old, new),)
 elif name == "GnuChanNetworkManager":
-    old_zapret = "        ensure_dpi_dependency()\n        install(binary)"
-    new_zapret = (
-        '        if os.environ.get("GNUCHAN_TEST_INSTALL") == "1":\n'
-        '            detail("test install: skipped zapret installation and service changes")\n'
+    old_zapret = (
+        '        if os.environ.get("GNUCHAN_TEST_INSTALL") == "1" or os.environ.get("GNUCHAN_SKIP_ZAPRET") == "1":\n'
+        '            detail("skipped zapret installation and service changes")\n'
         "        else:\n"
         "            ensure_dpi_dependency()\n"
         "        install(binary)"
     )
+    new_zapret = old_zapret
     old_desktop = 'temporary = BUILD / "gnuchannetworkmanager.desktop.new"'
     new_desktop = 'temporary = DESKTOP_FILE.with_name(DESKTOP_FILE.name + ".new")'
     replacements = (
@@ -388,7 +389,7 @@ install_one() {
             return $?
             ;;
         GnuChanDesktop)
-            ( cd "$WORK/$name" && sh ./install.sh )
+            ( cd "$WORK/$name" && python3 ./src/makefile.py install )
             return $?
             ;;
         GnuChanFileManager)

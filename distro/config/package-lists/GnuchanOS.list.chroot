@@ -358,6 +358,7 @@ pipewire-pulse
 pipewire-alsa
 pipewire-bin
 pulseaudio-utils
+rtkit
 
 # GnuChanDesktop is a Python/Tk X11 panel; feh applies wallpaper images while
 # xrandr and xsetroot are provided by x11-xserver-utils above.

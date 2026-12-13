@@ -595,7 +595,10 @@ chroot "$TARGET" getent group sudo >/dev/null ||
 if ! chroot "$TARGET" getent group render >/dev/null 2>&1; then
     chroot "$TARGET" groupadd --system render
 fi
-for g in sudo audio video render cdrom floppy dialout plugdev games netdev bluetooth lpadmin; do
+if ! chroot "$TARGET" getent group realtime >/dev/null 2>&1; then
+    chroot "$TARGET" groupadd --system realtime
+fi
+for g in sudo audio video render realtime cdrom floppy dialout plugdev games netdev bluetooth lpadmin; do
     if chroot "$TARGET" getent group "$g" >/dev/null 2>&1; then
         chroot "$TARGET" usermod -aG "$g" "$NEWUSER"
     fi

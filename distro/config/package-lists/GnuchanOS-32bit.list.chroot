@@ -136,6 +136,7 @@ mesa-vulkan-drivers
 deluge
 deluge-gtk
 python3-libtorrent
+rtkit
 
 # --- system utilities ---
 alsa-utils

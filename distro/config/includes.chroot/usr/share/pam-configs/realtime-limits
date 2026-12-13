@@ -1,0 +1,6 @@
+Name: Realtime group limits
+Default: yes
+Priority: 0
+Session-Type: Additional
+Session:
+	required	pam_limits.so

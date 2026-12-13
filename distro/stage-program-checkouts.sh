@@ -38,7 +38,7 @@ for PROGRAM in \
     GnuChanSS GnuChanLockScreen GnuChanNotification GnuChanScreenShoot \
     GnuChanSoftwareCenter GnuChanImageViewer GnuChanTop GnuChanSettings \
     GnuChanWelcome GnuChanSound GnuChanSoundRecord GnuChanDesktop \
-    GnuChanFileManager GnuChanDiskManager GnuChanLancher GnuChanPlayer \
+    GnuChanFileManager GnuChanTextEditor GnuChanDiskManager GnuChanLancher GnuChanPlayer \
     GnuChanVideoEditor GnuChanVideoPlayer GnuChanVideoRecorder GCL \
     GnuChanWM GnuChanPlymouth GnuChanDM; do
     [ -d "$REPOSITORIES_DIR/$PROGRAM" ] && continue

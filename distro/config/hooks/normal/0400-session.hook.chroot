@@ -29,6 +29,10 @@ LIVE_HOME=/home/$LIVE_USER
 
 install -d /etc/pam.d
 
+# Apply PAM's limits profile so the realtime group's limits are loaded for
+# graphical sessions that include common-session.
+DEBIAN_FRONTEND=noninteractive pam-auth-update --package --enable realtime-limits
+
 cat > /etc/pam.d/gnuchandm <<'EOF'
 # GnuchanOS - the display manager's own PAM policy. See the session hook.
 @include common-auth

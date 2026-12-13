@@ -34,12 +34,15 @@ LIVE_PASSWORD=gnuchanos
 LIVE_HOME=/home/$LIVE_USER
 
 # The groups a desktop session wants the user in, when the image has them.
-WANTED_GROUPS="audio video cdrom floppy dialout plugdev games netdev bluetooth lpadmin"
+WANTED_GROUPS="audio video realtime cdrom floppy dialout plugdev games netdev bluetooth lpadmin"
 
 # DRM render nodes use this system group. Ensure it exists even on a trimmed
 # base image so the live account receives access before the desktop starts.
 if ! getent group render >/dev/null 2>&1; then
     groupadd --system render
+fi
+if ! getent group realtime >/dev/null 2>&1; then
+    groupadd --system realtime
 fi
 
 if id "$LIVE_USER" >/dev/null 2>&1; then
