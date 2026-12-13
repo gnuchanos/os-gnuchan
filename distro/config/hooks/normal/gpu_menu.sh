@@ -128,9 +128,13 @@ disable_live_plymouth() {
         {
             if (($0 ~ /^[ \t]*linux(efi)?[ \t]/ ||
                  $0 ~ /^[ \t]*append[ \t]/) &&
-                $0 ~ /boot=live/ &&
-                $0 !~ /(^|[ \t])nosplash([ \t]|$)/)
-                $0 = $0 " nosplash"
+                $0 ~ /boot=live/) {
+                if ($0 ~ /(^|[ \t])splash([ \t]|$)/) {
+                    gsub(/(^|[ \t])splash([ \t]|$)/, " ")
+                }
+                if ($0 !~ /(^|[ \t])nosplash([ \t]|$)/)
+                    $0 = $0 " nosplash"
+            }
             print
         }
     ' "$file" > "$temporary"; then
