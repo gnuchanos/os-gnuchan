@@ -223,17 +223,24 @@ if [ -d "$THEME_DST" ] && [ -f "$THEME_CFG" ]; then
     fi
 fi
 
-# --- gfxpayload keep ---------------------------------------------------------
-# Manual menu selection on some UEFI/GPU setups can hang/black-screen after
-# "Loading Linux..." when gfxpayload is not kept. Keep it for live ISO boot.
-if [ -f "$GRUB_DIR/grub.cfg" ] && ! grep -q 'set gfxpayload=keep' "$GRUB_DIR/grub.cfg" 2>/dev/null; then
-    if grep -q '^terminal_output gfxterm' "$GRUB_DIR/grub.cfg" 2>/dev/null; then
-        sed -i '/^terminal_output gfxterm/a set gfxpayload=keep' "$GRUB_DIR/grub.cfg"
-        log "set gfxpayload=keep in grub.cfg"
-    else
-        printf '\nset gfxpayload=keep\n' >> "$GRUB_DIR/grub.cfg"
-        log "appended gfxpayload=keep to grub.cfg"
+# --- gfxpayload --------------------------------------------------------------
+# gfxpayload=keep can make some real UEFI/GPU systems return to the GRUB menu
+# or black-screen right after selecting the entry. Use text handoff for the live
+# ISO; the live system starts its own X server anyway.
+if [ -f "$GRUB_DIR/grub.cfg" ]; then
+    sed -i 's/set gfxpayload=keep/set gfxpayload=text/g' "$GRUB_DIR/grub.cfg" 2>/dev/null || true
+    if ! grep -q 'set gfxpayload=' "$GRUB_DIR/grub.cfg" 2>/dev/null; then
+        if grep -q '^terminal_output gfxterm' "$GRUB_DIR/grub.cfg" 2>/dev/null; then
+            sed -i '/^terminal_output gfxterm/a set gfxpayload=text' "$GRUB_DIR/grub.cfg"
+        else
+            printf '\nset gfxpayload=text\n' >> "$GRUB_DIR/grub.cfg"
+        fi
     fi
+    log "set gfxpayload=text in grub.cfg"
+fi
+if [ -f "$GRUB_DIR/config.cfg" ]; then
+    sed -i 's/set gfxpayload=keep/set gfxpayload=text/g' "$GRUB_DIR/config.cfg" 2>/dev/null || true
+    log "set gfxpayload=text in config.cfg"
 fi
 
 log "done"
