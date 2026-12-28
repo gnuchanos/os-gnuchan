@@ -4,8 +4,6 @@ set -eu
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 DISTRO=$(CDPATH= cd -- "$HERE/.." && pwd)
 PROGRAMS_FILE="$DISTRO/GnuChanPrograms.sh"
-BUILD_FILE="$DISTRO/build.sh"
-STAGE_FILE="$DISTRO/stage-program-checkouts.sh"
 CLEANUP_HOOK="$DISTRO/config/hooks/normal/9990-cleanup.hook.chroot"
 
 expected="
@@ -58,12 +56,9 @@ manifest=$(cut -f 1 "$DISTRO/programs.tsv")
 }
 
 for program in $expected; do
-    grep -Fq "$program" "$BUILD_FILE" || {
-        printf 'build fail-early list omits %s\n' "$program" >&2
-        exit 1
-    }
-    grep -Fq "$program" "$STAGE_FILE" || {
-        printf 'local checkout staging list omits %s\n' "$program" >&2
+    awk -F '\t' -v name="$program" '$1 == name { found=1 } END { exit !found }' \
+        "$DISTRO/programs.tsv" || {
+        printf 'local checkout manifest omits %s\n' "$program" >&2
         exit 1
     }
 done

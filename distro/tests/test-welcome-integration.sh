@@ -15,7 +15,7 @@ trap 'rm -rf "$WORK"' EXIT HUP INT TERM
 
 STAGE="$WORK/opt/gnuchanos"
 DESTDIR="$WORK/root"
-sh "$DISTRO/stage-program-checkouts.sh" "$OS_ROOT" "$STAGE/repos"
+sh "$DISTRO/stage-program-checkouts.sh" "$OS_ROOT" "$STAGE/repos" GnuChanWelcome
 REPO="$STAGE/repos/GnuChanWelcome"
 [ -f "$REPO/src/main.c" ]
 [ ! -e "$REPO/.git" ]
@@ -37,7 +37,7 @@ grep -Fxq 'Exec=GnuChanWelcome --first-run' "$AUTOSTART"
 "$LAUNCHER" --check-config --config "$REPO/src/config/config.conf"
 
 grep -Fq 'GnuChanWelcome' "$DISTRO/GnuChanPrograms.sh"
-grep -Fq 'GnuChanWelcome' "$DISTRO/stage-program-checkouts.sh"
+grep -Fq 'GnuChanWelcome' "$DISTRO/programs.tsv"
 grep -Fq 'GnuChanWelcome --first-run' \
     "$DISTRO/config/hooks/normal/0300-gnuchan-programs.hook.chroot"
 grep -Fq 'FirstRunComplete = false' \

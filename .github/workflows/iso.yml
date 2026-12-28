@@ -75,6 +75,7 @@ jobs:
               url="https://github.com/gnuchanos/${repo}.git"
             fi
             if git clone --depth 1 --quiet "$url" "distro/repos/$name" </dev/null 2>/dev/null; then
+              rm -rf "distro/repos/$name/.git"
               echo "fetched $name"
             else
               echo "::warning::could not fetch $name; the image will not carry it"

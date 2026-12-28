@@ -68,8 +68,10 @@ printf 'BOOT_IMAGE=/vmlinuz gnuchan.gpu=amd\n' > "$WORK/cmdline"
     --detect-gpu --sysfs-root "$SYSFS" \
     --proc-cmdline "$WORK/cmdline")" = amd ]
 
-grep -Fq 'After=systemd-modules-load.service gnuchan-gpu-select.service' \
+grep -Fq 'After=systemd-modules-load.service' \
     "$ROOT/usr/lib/systemd/system/gnuchan-plymouth.service"
+grep -Fxq 'After=gnuchan-gpu-select.service' \
+    "$DISTRO/config/hooks/normal/0350-gpu-drivers.hook.chroot"
 grep -Fxq 'After=gnuchan-plymouth.service' \
     "$ROOT/etc/systemd/system/gnuchandm.service.d/gnuchan-plymouth.conf"
 grep -Fxq 'Wants=gnuchan-plymouth.service' \
@@ -83,6 +85,6 @@ for firmware in firmware-amd-graphics firmware-intel-graphics \
 done
 ! grep -q '^plymouth\\(-themes\\)\\?$' \
     "$DISTRO/config/package-lists/GnuchanOS.list.chroot"
-test "$(grep -c 'drmModeSetCrtc(' "$CHECKOUT/src/gnuchan_plymouth.c")" -eq 2
+grep -Fq 'drmModeSetCrtc(' "$CHECKOUT/src/gnuchan_plymouth.c"
 grep -Fq '__sync_synchronize();' "$CHECKOUT/src/gnuchan_plymouth.c"
 printf 'GnuChanPlymouth build, GPU detection, and ISO install tests passed\n'

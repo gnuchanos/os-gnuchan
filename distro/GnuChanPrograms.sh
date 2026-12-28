@@ -461,6 +461,11 @@ main() {
         return 0
     fi
 
+    if [ "$#" -gt 0 ] && [ "$1" != "--update" ]; then
+        warn "unknown argument: $1"
+        return 2
+    fi
+
     if [ "${1:-}" = "--update" ]; then
         [ "$#" -ge 3 ] || {
             warn "usage: GnuChanPrograms.sh --update USER PROGRAM..."
@@ -524,7 +529,11 @@ main() {
         return 0
     fi
 
-    mkdir -p "$WORK"
+    work_base="$WORK"
+    mkdir -p "$work_base" || return 1
+    WORK=$(mktemp -d "$work_base/run.XXXXXX") || return 1
+    trap 'rm -rf "$WORK"' EXIT
+    trap 'exit 1' HUP INT TERM
 
     total=0
     for name in $PROGRAMS; do
@@ -594,9 +603,7 @@ main() {
     fi
     [ -z "$installed" ] && [ -z "$failed" ] && printf '    no programs were listed\n'
 
-    # The clones are removed whether the run went well or not: what was built
-    # has been installed into /usr, and the sources are not wanted on the image.
-    rm -rf "$WORK"
+    # The EXIT trap removes only this invocation's temporary directory.
 
     # Fail if critical programs failed, regardless of STRICT setting
     if [ -n "$critical_failed" ]; then

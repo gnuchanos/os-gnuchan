@@ -15,15 +15,15 @@ trap 'rm -rf "$WORK"' EXIT HUP INT TERM
 
 STAGE="$WORK/opt/gnuchanos"
 DESTDIR="$WORK/root"
-sh "$DISTRO/stage-program-checkouts.sh" "$OS_ROOT" "$STAGE/repos"
+sh "$DISTRO/stage-program-checkouts.sh" "$OS_ROOT" "$STAGE/repos" GnuChanDesktop
 
-[ -f "$STAGE/repos/GnuChanDesktop/install.sh" ]
-[ -f "$STAGE/repos/GnuChanDesktop/gnuchan_desktop_panel.py" ]
+[ -f "$STAGE/repos/GnuChanDesktop/src/makefile.py" ]
+[ -f "$STAGE/repos/GnuChanDesktop/src/gnuchan_desktop_panel.c" ]
 [ ! -e "$STAGE/repos/GnuChanDesktop/.git" ]
 
 (
     cd "$STAGE/repos/GnuChanDesktop"
-    DESTDIR="$DESTDIR" sh ./install.sh
+    DESTDIR="$DESTDIR" python3 src/makefile.py install
 )
 
 LAUNCHER="$DESTDIR/usr/local/bin/GnuChanDesktop"
@@ -49,5 +49,5 @@ grep -Fq '[ -x /usr/local/bin/GnuChanDesktop ]' \
 grep -Fq '[ -f /usr/share/applications/gnuchan-desktop-panel.desktop ]' \
     "$DISTRO/config/hooks/normal/9990-cleanup.hook.chroot"
 grep -Fq 'GnuChanWelcome' "$DISTRO/GnuChanPrograms.sh"
-grep -Fq 'GnuChanWelcome' "$DISTRO/stage-program-checkouts.sh"
+grep -Fq 'GnuChanWelcome' "$DISTRO/programs.tsv"
 printf 'GnuChanDesktop staging and desktop-entry integration tests passed\n'

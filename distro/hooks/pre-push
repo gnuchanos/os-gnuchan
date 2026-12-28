@@ -25,6 +25,9 @@ while read -r local_ref local_oid remote_ref remote_oid; do
     if [ -f "$tmp/distro/tests/test-program-coverage.sh" ]; then
         sh "$tmp/distro/tests/test-program-coverage.sh"
     fi
+    if [ -f "$tmp/distro/tests/test-program-staging.sh" ]; then
+        sh "$tmp/distro/tests/test-program-staging.sh"
+    fi
     if [ -f "$tmp/distro/validate-program-checkouts.sh" ]; then
         sh -n "$tmp/distro/validate-program-checkouts.sh"
     fi

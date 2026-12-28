@@ -67,13 +67,18 @@ while [ "$#" -gt 0 ]; do
         --qemu-only) QEMU_ONLY=1; QEMU=1; shift ;;
         -h|--help) usage; exit 0 ;;
         --) shift; break ;;
-        -*) die "unknown option: $1" ;;
+        -*) printf 'Unknown option: %s\n' "$1" >&2; exit 2 ;;
         *) break ;;
     esac
 done
 
 if [ "$#" -ge 1 ]; then DISTRIBUTION="$1"; shift; fi
 if [ "$#" -ge 1 ]; then ARCHITECTURE="$1"; shift; fi
+if [ "$#" -ne 0 ]; then usage >&2; exit 2; fi
+case "$ARCHITECTURE" in
+    amd64|i386) ;;
+    *) printf 'Unsupported architecture: %s\n' "$ARCHITECTURE" >&2; exit 2 ;;
+esac
 
 qemu_boot() {
     iso="$OUTPUT/GnuchanOS-$DISTRIBUTION-$ARCHITECTURE.iso"
@@ -154,125 +159,11 @@ fi
 
 # --- early validation ---------------------------------------------------------
 
-has_staged_sibling_checkout() {
-    checkout="$1"
-    [ "$checkout" != GCL ] || checkout=gcl
-    checkout="$OS_ROOT/../$checkout"
-    [ -f "$checkout/src/makefile.py" ] ||
-        [ -f "$checkout/makefile.py" ] ||
-        [ -f "$checkout/install.sh" ] ||
-        [ -f "$checkout/scripts/install.sh" ] ||
-        [ -f "$checkout/setup.py" ] ||
-        [ -f "$checkout/Makefile" ] ||
-        [ -f "$checkout/CMakeLists.txt" ]
-}
-
-# Check program repositories before starting the long build
-# FAIL EARLY if any repository is not accessible
 validate_program_repos() {
-    say "VALIDATING PROGRAM REPOSITORIES (FAIL-EARLY CHECK)"
-    say "If any repository fails, build stops IMMEDIATELY"
-    
-    # Programs list from GnuChanPrograms.sh
-    PROGRAMS_LIST="
-    GnuChanGUI
-    GnuChanTerm
-    GnuChanFetch
-    GnuChanRunner
-    GnuChanWifi
-    GnuChanNetworkManager
-    GnuChanBluetooth
-    GnuChanDock
-    GnuChanBrowser
-    GnuChanSS
-    GnuChanLockScreen
-    GnuChanNotification
-    GnuChanScreenShoot
-    GnuChanSoftwareCenter
-    GnuChanImageViewer
-    GnuChanTop
-    GnuChanSettings
-    GnuChanWelcome
-    GnuChanSound
-    GnuChanSoundRecord
-    GnuChanDesktop
-    GnuChanFileManager
-    GnuChanTextEditor
-    GnuChanDiskManager
-    GnuChanLancher
-    GnuChanPlayer
-    GnuChanVideoEditor
-    GnuChanVideoPlayer
-    GnuChanVideoRecorder
-    GCL
-    GnuChanWM
-    GnuChanPlymouth
-    GnuChanDM
-    "
-    
-    local_repos_count=0
-    missing_repos=""
-    
-    # Check each program
-    for prog in $PROGRAMS_LIST; do
-        # Clean up whitespace
-        prog=$(echo "$prog" | xargs)
-        [ -z "$prog" ] && continue
-        
-        # Get repo name where GitHub repository name differs from the program name.
-        repo="$prog"
-        case "$prog" in
-            GCL)              repo="gcl" ;;
-            GnuChanBluetooth) repo="gnuchanbluetooth" ;;
-            GnuChanRunner)    repo="gnuchanrunner" ;;
-            GnuChanSettings)  repo="gnuchansettings" ;;
-            GnuChanSound)     repo="gnuchansound" ;;
-            GnuChanTop)       repo="gnuchantop" ;;
-        esac
-        
-        # Check local repository first
-        if [ -d "$HERE/repos/$prog" ] || has_staged_sibling_checkout "$prog"; then
-            note "✓ $prog: Local repository found"
-            local_repos_count=$((local_repos_count + 1))
-        else
-            # No local repo, will fetch from GitHub
-            note "○ $prog: No local repo, will fetch from GitHub"
-            
-            # Test GitHub accessibility for this repo
-            note "  Testing GitHub access: https://github.com/gnuchanos/$repo"
-            
-            # Try HEAD request to check if repo exists
-            if ! curl -s -I "https://github.com/gnuchanos/$repo" 2>/dev/null | grep -q "HTTP/[12].*200"; then
-                warn "  ✗ GITHUB REPOSITORY NOT FOUND OR INACCESSIBLE: https://github.com/gnuchanos/$repo"
-                warn "  This will cause build failure during program fetch"
-                missing_repos="$missing_repos $prog"
-            else
-                note "  ✓ GitHub repository accessible"
-            fi
-        fi
-    done
-    
-    # Summary
-    printf '\n'
-    say "VALIDATION SUMMARY:"
-    note "Total programs: $(echo "$PROGRAMS_LIST" | wc -w)"
-    note "Local repositories: $local_repos_count"
-    
-    if [ -n "$missing_repos" ]; then
-        warn "POTENTIAL PROBLEMS FOUND:"
-        for repo in $missing_repos; do
-            warn "  - $repo: GitHub repository may not be accessible"
-        done
-        warn ""
-        warn "BUILD WILL LIKELY FAIL when fetching these repositories"
-        warn "Add local repositories to $HERE/repos/ or fix GitHub access"
-        warn ""
-        warn "Continuing build anyway (actual fetch happens later)..."
-    else
-        note "✓ All repositories appear to be accessible"
-    fi
-    
-    note "Early validation complete - build will FAIL if any program fetch fails"
+    [ -f "$HERE/programs.tsv" ] || die "missing program manifest"
+    canonical=$(sh "$HERE/GnuChanPrograms.sh" --list)
+    manifest=$(cut -f 1 "$HERE/programs.tsv")
+    [ "$canonical" = "$manifest" ] || die "program manifest differs from GnuChanPrograms.sh"
 }
 
 copy_iso_back() {
@@ -474,6 +365,14 @@ find "$WORK/config" -type f \
        -o -name '*.desc' -o -path '*/hooks/*' -o -path '*/package-lists/*' \) \
     -exec sed -i 's/\r$//' {} + 2>/dev/null || true
 
+# live-build reads every *.list.chroot in this directory. Select the
+# architecture-specific package list before configuring the image.
+case "$ARCHITECTURE" in
+    amd64) rm -f "$WORK/config/package-lists/GnuchanOS-32bit.list.chroot" ;;
+    i386) rm -f "$WORK/config/package-lists/GnuchanOS.list.chroot" ;;
+    *) die "unsupported architecture: $ARCHITECTURE" ;;
+esac
+
 # The hooks are EXECUTED, so they have to carry the execute bit. It is set here
 # rather than trusted to the checkout: the file mode git stores is not carried
 # by every filesystem this tree is edited on (a Windows working copy has no
@@ -546,27 +445,13 @@ fi
 # Use the sibling checkouts of the newly-added applications when present, just
 # as this build does for the local WM and DM. Otherwise GnuChanPrograms.sh
 # fetches their repositories at build time.
-sh "$HERE/stage-program-checkouts.sh" "$OS_ROOT" "$STAGE/repos"
-# Use the sibling checkout when present so local DM fixes are built into this
-# ISO instead of silently replaced by the remote default branch.
-DM_CHECKOUT="$OS_ROOT/../GnuChanDM"
-if [ -d "$DM_CHECKOUT/src" ] && [ -f "$DM_CHECKOUT/src/makefile.py" ] &&
-   [ ! -d "$STAGE/repos/GnuChanDM" ]; then
-    mkdir -p "$STAGE/repos"
-    cp -a "$DM_CHECKOUT" "$STAGE/repos/GnuChanDM"
-    rm -rf "$STAGE/repos/GnuChanDM/.git"
-    note "staged local GnuChanDM source from $DM_CHECKOUT"
-fi
-# Use the sibling checkout too, so local WM fixes (including its shipped
-# settings) are built into the ISO instead of silently replaced by GitHub.
-WM_CHECKOUT="$OS_ROOT/../GnuChanWM"
-if [ -d "$WM_CHECKOUT/src" ] && [ -f "$WM_CHECKOUT/src/makefile.py" ] &&
-   [ ! -d "$STAGE/repos/GnuChanWM" ]; then
-    mkdir -p "$STAGE/repos"
-    cp -a "$WM_CHECKOUT" "$STAGE/repos/GnuChanWM"
-    rm -rf "$STAGE/repos/GnuChanWM/.git"
-    note "staged local GnuChanWM source from $WM_CHECKOUT"
-fi
+command -v git >/dev/null 2>&1 || {
+    apt-get update
+    apt-get install -y --no-install-recommends git ca-certificates
+}
+sh "$HERE/stage-program-checkouts.sh" "$OS_ROOT" "$STAGE/repos" --fetch
+sh "$HERE/validate-program-checkouts.sh" "$STAGE/repos" $(cut -f 1 "$HERE/programs.tsv") ||
+    die "program sources are incomplete; ISO build stopped before live-build"
 # The script that fetches and installs the programs is this tree's own and is
 # staged with everything else: the hook that runs it looks for it under
 # /opt/gnuchanos, beside the trees it installs from.

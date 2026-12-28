@@ -47,6 +47,14 @@ if ! systemctl enable "$UNIT"; then
 fi
 log "enabled $UNIT"
 
+# The boot animation must wait for the selected graphics driver.
+install -d /etc/systemd/system/gnuchan-plymouth.service.d
+cat > /etc/systemd/system/gnuchan-plymouth.service.d/gpu.conf <<'UNIT_FILE'
+[Unit]
+After=gnuchan-gpu-select.service
+Wants=gnuchan-gpu-select.service
+UNIT_FILE
+
 # Download nvidia-detect and each driver branch with its dependency closure into
 # family-specific pools. This never installs proprietary packages into the
 # built image. The common pool contains DKMS/build/kernel-header dependencies.
@@ -72,7 +80,11 @@ stage nvidia-tesla-535-driver "$POOL/nvidia-tesla-535-driver"
 stage nvidia-legacy-470xx-driver "$POOL/nvidia-legacy-470xx-driver"
 stage nvidia-legacy-390xx-driver "$POOL/nvidia-legacy-390xx-driver"
 stage nvidia-legacy-340xx-driver "$POOL/nvidia-legacy-340xx-driver"
-for package in linux-headers-amd64 dkms build-essential; do
+case "$(dpkg --print-architecture)" in
+    i386) headers=linux-headers-686-pae ;;
+    *) headers=linux-headers-amd64 ;;
+esac
+for package in "$headers" dkms build-essential; do
     stage "$package" "$POOL/common"
 done
 

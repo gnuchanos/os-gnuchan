@@ -1,55 +1,66 @@
 #!/bin/sh
 set -eu
 
-if [ "$#" -ne 2 ]; then
-    printf 'usage: %s OS_ROOT REPOSITORIES_DIR\n' "$0" >&2
+if [ "$#" -lt 2 ]; then
+    printf 'usage: %s OS_ROOT REPOSITORIES_DIR [--fetch] [PROGRAM...]\n' "$0" >&2
     exit 2
 fi
-
 OS_ROOT=$1
 REPOSITORIES_DIR=$2
+shift 2
+DISTRO=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+MANIFEST="$DISTRO/programs.tsv"
+fetch=0
+if [ "${1:-}" = --fetch ]; then
+    fetch=1
+    shift
+fi
+if [ "$#" -eq 0 ]; then
+    set -- $(cut -f 1 "$MANIFEST")
+fi
 
-is_buildable_checkout() {
-    checkout=$1
-    [ -f "$checkout/src/makefile.py" ] ||
-        [ -f "$checkout/makefile.py" ] ||
-        [ -f "$checkout/install.sh" ] ||
-        [ -f "$checkout/scripts/install.sh" ] ||
-        [ -f "$checkout/setup.py" ] ||
-        [ -f "$checkout/Makefile" ] ||
-        [ -f "$checkout/CMakeLists.txt" ]
+has_entrypoint() {
+    directory=$1
+    entries=$2
+    for entry in $entries; do
+        [ ! -f "$directory/$entry" ] || return 0
+    done
+    return 1
 }
 
-checkout_names() {
-    case "$1" in
-        GCL) printf '%s\n' gcl ;;
-        GnuChanBluetooth) printf '%s\n' gnuchanbluetooth GnuChanBluetooth ;;
-        GnuChanRunner) printf '%s\n' gnuchanrunner GnuChanRunner ;;
-        GnuChanSettings) printf '%s\n' gnuchansettings GnuChanSettings ;;
-        GnuChanSound) printf '%s\n' gnuchansound Gnuchansound GnuChanSound ;;
-        GnuChanTop) printf '%s\n' gnuchantop Gnuchantop GnuChanTop ;;
-        *) printf '%s\n' "$1" ;;
-    esac
-}
-
-for PROGRAM in \
-    GnuChanGUI GnuChanTerm GnuChanFetch GnuChanRunner GnuChanWifi \
-    GnuChanNetworkManager GnuChanBluetooth GnuChanDock GnuChanBrowser \
-    GnuChanSS GnuChanLockScreen GnuChanNotification GnuChanScreenShoot \
-    GnuChanSoftwareCenter GnuChanImageViewer GnuChanTop GnuChanSettings \
-    GnuChanWelcome GnuChanSound GnuChanSoundRecord GnuChanDesktop \
-    GnuChanFileManager GnuChanTextEditor GnuChanDiskManager GnuChanLancher GnuChanPlayer \
-    GnuChanVideoEditor GnuChanVideoPlayer GnuChanVideoRecorder GCL \
-    GnuChanWM GnuChanPlymouth GnuChanDM; do
-    [ -d "$REPOSITORIES_DIR/$PROGRAM" ] && continue
-    for CHECKOUT_NAME in $(checkout_names "$PROGRAM"); do
-        CHECKOUT="$OS_ROOT/../$CHECKOUT_NAME"
-        if [ -d "$CHECKOUT" ] && is_buildable_checkout "$CHECKOUT"; then
-            mkdir -p "$REPOSITORIES_DIR"
-            cp -a "$CHECKOUT" "$REPOSITORIES_DIR/$PROGRAM"
-            rm -rf "$REPOSITORIES_DIR/$PROGRAM/.git"
-            printf '==> staged local %s source from %s\n' "$PROGRAM" "$CHECKOUT"
+for program do
+    row=$(awk -F '\t' -v name="$program" '$1 == name { print $2 "\t" $3; exit }' "$MANIFEST")
+    [ -n "$row" ] || { printf 'Unknown program: %s\n' "$program" >&2; exit 1; }
+    repo=${row%%"$(printf '\t')"*}
+    entries=${row#*"$(printf '\t')"}
+    destination="$REPOSITORIES_DIR/$program"
+    if [ -d "$destination" ]; then
+        has_entrypoint "$destination" "$entries" || {
+            printf 'Incomplete staged checkout: %s (expected %s)\n' "$program" "$entries" >&2
+            exit 1
+        }
+        continue
+    fi
+    for sibling in "$repo" "$program"; do
+        checkout="$OS_ROOT/../$sibling"
+        if has_entrypoint "$checkout" "$entries"; then
+            mkdir -p "$REPOSITORIES_DIR" "$destination"
+            # Keep source and local edits, while leaving generated outputs behind.
+            tar -C "$checkout" --exclude='./.git' --exclude='./build' \
+                --exclude='./_temp' --exclude='./.venv' --exclude='__pycache__' \
+                -cf - . | tar -C "$destination" -xf -
+            printf '==> staged local %s from %s\n' "$program" "$checkout"
             break
         fi
     done
+    if [ ! -d "$destination" ] && [ "$fetch" -eq 1 ]; then
+        mkdir -p "$REPOSITORIES_DIR"
+        base=${GNUCHAN_PROGRAMS_BASE:-https://github.com/${GNUCHAN_PROGRAMS_ORG:-gnuchanos}}
+        if ! GIT_TERMINAL_PROMPT=0 git clone --depth 1 --quiet "$base/$repo.git" "$destination" </dev/null; then
+            printf 'Could not fetch %s\n' "$program" >&2
+            exit 1
+        fi
+        rm -rf "$destination/.git"
+        printf '==> staged remote %s\n' "$program"
+    fi
 done
