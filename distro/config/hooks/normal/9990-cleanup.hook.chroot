@@ -70,9 +70,8 @@ fi
 # login screen or desktop.
 #
 # They are looked for where each one actually goes and not on root's PATH:
-# GnuChanWM and GnuChanDM are installed system-wide into /usr/local/bin, while
-# `gcl` is per-user under ~/.local/bin because the build runs with SUDO_USER set
-# to the live user (see the programs hook).
+# The image build runs the GCL installer as root. Its launchers are
+# system-wide in /usr/local/bin and the runtime is in /usr/local/lib.
 [ -x /usr/local/bin/GnuChanWM ] ||
     { log "ERROR: GnuChanWM is missing from the finished image"; exit 1; }
 [ -x /usr/local/bin/GnuChanScreenShoot ] ||
@@ -128,11 +127,13 @@ python3 -c 'import GnuChanGUI' ||
     { log "ERROR: the GnuChan Desktop menu entry is missing"; exit 1; }
 [ -f /usr/share/xsessions/gnuchanwm.desktop ] ||
     { log "ERROR: the GnuChanWM session entry is missing"; exit 1; }
-[ -x /home/gnuchanos/.local/bin/gcl ] ||
-    { log "ERROR: GCL is missing from the finished image"; exit 1; }
-for runner in run luarun pyrun; do
-    [ -x "/home/gnuchanos/.local/bin/$runner" ] ||
-        { log "ERROR: GCL runner alias '$runner' is missing from the finished image"; exit 1; }
-done
+[ -x /usr/local/bin/gcl ] ||
+    { log "ERROR: system GCL launcher is missing from the finished image"; exit 1; }
+[ -x /usr/local/lib/gnuchan/gcl/gcl ] ||
+    { log "ERROR: GCL runtime is missing from the finished image"; exit 1; }
+[ -x /usr/local/bin/run ] ||
+    { log "ERROR: GCL run alias is missing from the finished image"; exit 1; }
+/usr/local/bin/gcl -help >/dev/null 2>&1 ||
+    { log "ERROR: installed GCL cannot start"; exit 1; }
 
 log "done"
