@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<bpy>
+<Theme name="Purple Haze" theme_area="USER_INTERFACE">
+  <user_interface>
+    <ThemeUserInterface menu_shadow_fac="0.2" menu_shadow_width="6" icon_alpha="1" icon_saturation="0.5" widget_emboss="0 0 0 0.14902" editor_border="0.070588 0.047059 0.086275" editor_outline="0.94902 0.878431 1 0.082353" editor_outline_active="0.94902 0.878431 1 0.164706" widget_text_cursor="0.796079 0.486275 1" panel_roundness="0.4" transparent_checker_primary="0.168627 0.121569 0.2" transparent_checker_secondary="0.121569 0.086275 0.14902" transparent_checker_size="8" axis_x="0.627451 0.262745 1" axis_y="0.584314 0.070588 0.862745" axis_z="0.694118 0.223529 1" gizmo_hi="0.94902 0.878431 1" gizmo_primary="0.858824 0.352941 0.960784" gizmo_secondary="0.784314 0.435294 1" gizmo_view_align="0.94902 0.878431 1" gizmo_a="0.537255 0.329412 0.658824" gizmo_b="0.6 0.243137 0.639216" icon_scene="0.737255 0.647059 0.8 1" icon_collection="0.94902 0.878431 1 1" icon_object="0.819608 0.388235 0.882353 1" icon_object_data="0.541176 0.066667 0.831373 1" icon_modifier="0.8 0.498039 1 1" icon_shading="0.611765 0.431373 0.8 1" icon_folder="0.745098 0.419608 0.8 1" icon_autokey="0.466667 0.270588 0.670588 1" icon_border_intensity="0">
+      <wcol_regular>
+        <ThemeWidgetColors outline="0.207843 0.145098 0.239216 1" inner="0.290196 0.211765 0.329412 1" inner_sel="0.564706 0.278431 0.701961 1" item="0.098039 0.066667 0.113725 0.501961" text="0.858824 0.764706 0.901961" text_sel="0.960784 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_regular>
+      <wcol_tool>
+        <ThemeWidgetColors outline="0.2 0.145098 0.239216 1" inner="0.282353 0.211765 0.329412 1" inner_sel="0.54902 0.313726 0.701961 1" item="0.94902 0.878431 1 1" text="0.847059 0.764706 0.901961" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_tool>
+      <wcol_toolbar_item>
+        <ThemeWidgetColors outline="0.2 0.145098 0.239216 1" inner="0.129412 0.090196 0.156863 1" inner_sel="0.54902 0.313726 0.701961 1" item="0.94902 0.878431 1 0.701961" text="0.847059 0.764706 0.901961" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_toolbar_item>
+      <wcol_radio>
+        <ThemeWidgetColors outline="0.2 0.145098 0.239216 1" inner="0.282353 0.211765 0.329412 1" inner_sel="0.54902 0.313726 0.701961 1" item="0.117647 0.082353 0.145098 1" text="0.847059 0.764706 0.901961" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_radio>
+      <wcol_text>
+        <ThemeWidgetColors outline="0.2 0.145098 0.239216 1" inner="0.094118 0.066667 0.113725 1" inner_sel="0.078431 0.054902 0.094118 1" item="0.94902 0.878431 1 0.2" text="0.847059 0.764706 0.901961" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_text>
+      <wcol_option>
+        <ThemeWidgetColors outline="0.2 0.145098 0.239216 1" inner="0.282353 0.211765 0.329412 1" inner_sel="0.54902 0.313726 0.701961 1" item="0.94902 0.878431 1 1" text="0.847059 0.764706 0.901961" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_option>
+      <wcol_toggle>
+        <ThemeWidgetColors outline="0.2 0.145098 0.239216 1" inner="0.282353 0.211765 0.329412 1" inner_sel="0.54902 0.313726 0.701961 1" item="0.117647 0.082353 0.145098 1" text="0.847059 0.764706 0.901961" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_toggle>
+      <wcol_num>
+        <ThemeWidgetColors outline="0.2 0.145098 0.239216 1" inner="0.282353 0.211765 0.329412 1" inner_sel="0.109804 0.078431 0.133333 1" item="0.54902 0.313726 0.701961 1" text="0.847059 0.764706 0.901961" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_num>
+      <wcol_numslider>
+        <ThemeWidgetColors outline="0.2 0.145098 0.239216 1" inner="0.282353 0.211765 0.329412 1" inner_sel="0.109804 0.078431 0.133333 1" item="0.54902 0.313726 0.701961 1" text="0.847059 0.764706 0.901961" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_numslider>
+      <wcol_box>
+        <ThemeWidgetColors outline="0.2 0.145098 0.239216 1" inner="0.094118 0.066667 0.113725 0.501961" inner_sel="0.282353 0.211765 0.329412 1" item="0.078431 0.054902 0.098039 1" text="0.847059 0.764706 0.901961" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_box>
+      <wcol_curve>
+        <ThemeWidgetColors outline="0.388235 0.305882 0.447059 1" inner="0.282353 0.211765 0.329412 1" inner_sel="0 0 0 1" item="0 0 0 0.34902" text="0.023529 0.015686 0.031373" text_sel="0.72549 0.635294 0.788235" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_curve>
+      <wcol_menu>
+        <ThemeWidgetColors outline="0.2 0.145098 0.239216 1" inner="0.129412 0.090196 0.156863 1" inner_sel="0.54902 0.313726 0.701961 0.701961" item="0.792157 0.705882 0.85098 1" text="0.847059 0.764706 0.901961" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_menu>
+      <wcol_pulldown>
+        <ThemeWidgetColors outline="0.2 0.145098 0.239216 0" inner="0.109804 0.078431 0.133333 0" inner_sel="0.94902 0.878431 1 0.101961" item="0.94902 0.878431 1 0.560784" text="0.792157 0.705882 0.85098" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_pulldown>
+      <wcol_menu_back>
+        <ThemeWidgetColors outline="0.117647 0.082353 0.141176 1" inner="0.078431 0.054902 0.094118 1" inner_sel="0.54902 0.313726 0.701961 1" item="0.792157 0.705882 0.85098 1" text="0.533333 0.443137 0.6" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_menu_back>
+      <wcol_pie_menu>
+        <ThemeWidgetColors outline="0.117647 0.082353 0.141176 1" inner="0.078431 0.054902 0.094118 1" inner_sel="0.54902 0.313726 0.701961 1" item="0.282353 0.211765 0.329412 1" text="0.792157 0.705882 0.85098" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_pie_menu>
+      <wcol_tooltip>
+        <ThemeWidgetColors outline="0.117647 0.082353 0.141176 1" inner="0.094118 0.066667 0.113725 1" inner_sel="0.54902 0.313726 0.701961 1" item="0.792157 0.705882 0.85098 1" text="0.792157 0.705882 0.85098" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_tooltip>
+      <wcol_menu_item>
+        <ThemeWidgetColors outline="0.2 0.145098 0.239216 0" inner="0.078431 0.054902 0.094118 0" inner_sel="0.54902 0.313726 0.701961 1" item="0.94902 0.878431 1 0.560784" text="0.807843 0.721569 0.866667" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_menu_item>
+      <wcol_scroll>
+        <ThemeWidgetColors outline="0.2 0.145098 0.239216 1" inner="0.109804 0.078431 0.133333 0" inner_sel="0.94902 0.878431 1 1" item="0.282353 0.211765 0.329412 1" text="0.847059 0.764706 0.901961" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="1">
+          </ThemeWidgetColors>
+      </wcol_scroll>
+      <wcol_progress>
+        <ThemeWidgetColors outline="0.2 0.145098 0.239216 1" inner="0.109804 0.078431 0.133333 1" inner_sel="0.54902 0.313726 0.701961 1" item="0.54902 0.313726 0.701961 1" text="0.847059 0.764706 0.901961" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_progress>
+      <wcol_list_item>
+        <ThemeWidgetColors outline="0.14902 0.105882 0.176471 0" inner="0.94902 0.878431 1 0" inner_sel="0.54902 0.313726 0.701961 1" item="0.94902 0.878431 1 0.2" text="0.737255 0.647059 0.8" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_list_item>
+      <wcol_state>
+        <ThemeWidgetStateColors inner_anim="0.462745 0.215686 0.6" inner_anim_sel="0.435294 0.05098 0.65098" inner_key="0.627451 0.25098 0.701961" inner_key_sel="0.596078 0.054902 0.698039" inner_driven="0.490196 0.062745 0.8" inner_driven_sel="0.552941 0.070588 0.901961" inner_overridden="0.494118 0.062745 0.764706" inner_overridden_sel="0.384314 0.105882 0.560784" inner_changed="0.72549 0.211765 0.8" inner_changed_sel="0.72549 0.066667 0.823529" blend="0.5">
+          </ThemeWidgetStateColors>
+      </wcol_state>
+      <wcol_tab>
+        <ThemeWidgetColors outline="0.094118 0.066667 0.113725 1" inner="0.094118 0.066667 0.113725 1" inner_sel="0.156863 0.113725 0.188235 1" item="0.094118 0.066667 0.113725 1" text="0.529412 0.439216 0.596078" text_sel="0.94902 0.878431 1" shadetop="0" shadedown="0" roundness="0.4">
+          </ThemeWidgetColors>
+      </wcol_tab>
+    </ThemeUserInterface>
+  </user_interface>
+  <regions>
+    <ThemeRegions>
+      <asset_shelf>
+        <ThemeRegionsAssetShelf back="0.164706 0.113725 0.188235 0.901961" header_back="0.098039 0.066667 0.113725 1">
+          </ThemeRegionsAssetShelf>
+      </asset_shelf>
+      <channels>
+        <ThemeRegionsChannels back="0.094118 0.066667 0.113725" text="0.654902 0.564706 0.721569" text_selected="0.886275 0.207843 1">
+          </ThemeRegionsChannels>
+      </channels>
+      <scrubbing>
+        <ThemeRegionsScrubbing back="0.094118 0.066667 0.113725 1" text="0.439216 0.352941 0.501961" time_marker="0.94902 0.878431 1 0.501961" time_marker_selected="0.94902 0.878431 1 1">
+          </ThemeRegionsScrubbing>
+      </scrubbing>
+      <sidebars>
+        <ThemeRegionsSidebars back="0.156863 0.113725 0.188235 0" tab_back="0.078431 0.054902 0.094118 0">
+          </ThemeRegionsSidebars>
+      </sidebars>
+    </ThemeRegions>
+  </regions>
+  <common>
+    <ThemeCommon>
+      <anim>
+        <ThemeCommonAnim playhead="0.564706 0.278431 0.701961 1" preview_range="0.627451 0 0.631373 0.4" scene_strip_range="0 0 0 0.501961" channels="0.376471 0.098039 0.501961 0.501961" channels_sub="0.227451 0.058824 0.301961 0.501961" channel_group="0.176471 0.101961 0.2 0.215686" channel_group_active="0.356863 0.129412 0.427451 0.403922" channel="0.058824 0.039216 0.070588 0.6" channel_selected="0.686275 0.25098 0.752941 0.266667" keyframe="0.698039 0.592157 0.74902" keyframe_selected="0.976471 0.2 1" keyframe_extreme="0.803922 0.701961 0.909804" keyframe_extreme_selected="0.698039 0.501961 0.94902" keyframe_breakdown="0.85098 0.701961 0.909804" keyframe_breakdown_selected="0.756863 0.329412 0.929412" keyframe_jitter="0.839216 0.458824 0.898039" keyframe_jitter_selected="0.686275 0.258824 0.752941" keyframe_moving_hold="0.454902 0.352941 0.501961" keyframe_moving_hold_selected="0.980392 0.137255 1" keyframe_generated="0.305882 0.223529 0.345098" keyframe_generated_selected="0.631373 0.384314 0.635294" long_key="0.960784 0.878431 1 0.121569" long_key_selected="0.984314 0 1 0.6">
+          </ThemeCommonAnim>
+      </anim>
+      <curves>
+        <ThemeCommonCurves handle_free="0.392157 0.035294 0.454902" handle_sel_free="0.862745 0.078431 1" handle_auto="0.411765 0.035294 0.454902" handle_sel_auto="0.905882 0.078431 1" handle_vect="0.337255 0.160784 0.454902" handle_sel_vect="0.72549 0.32549 1" handle_align="0.294118 0.035294 0.439216" handle_sel_align="0.780392 0.392157 1" handle_auto_clamped="0.364706 0.211765 0.501961" handle_sel_auto_clamped="0.768628 0.596078 0.941177" handle_vertex="0 0 0" handle_vertex_select="0.878431 0.078431 1" handle_vertex_size="5">
+          </ThemeCommonCurves>
+      </curves>
+    </ThemeCommon>
+  </common>
+  <view_3d>
+    <ThemeView3D grid="0.282353 0.211765 0.329412 0.501961" clipping_border_3d="0.207843 0.152941 0.247059 1" wire="0 0 0" wire_edit="0 0 0" edge_width="1" gp_vertex="0 0 0" gp_vertex_select="0.690196 0.192157 1" gp_vertex_size="3" text_grease_pencil="0.439216 0.121569 0.607843" object_selected="0.690196 0.192157 1" object_active="0.74902 0.360784 1" camera="0 0 0" empty="0 0 0" light="0 0 0 0.313726" speaker="0 0 0" vertex="0 0 0" vertex_select="0.690196 0.192157 1" vertex_size="3" edge_select="0.690196 0.192157 1" edge_mode_select="0.690196 0.192157 1" face="0.94902 0.878431 1 0.007843" face_select="0.690196 0.192157 1 0.2" face_mode_select="0.690196 0.192157 1 0.2" facedot_size="3" face_back="0.909804 0.078431 1 0.701961" face_front="0.627451 0.078431 1 0" extra_edge_len="0.078431 0.027451 0.082353" extra_edge_angle="0.254902 0.023529 0.301961" extra_face_angle="0.501961 0.062745 0.8" extra_face_area="0.2 0.023529 0.301961" editmesh_active="0.74902 0.360784 1 0.2" normal="0.607843 0.192157 0.866667" vertex_normal="0.6 0.196078 0.866667" split_normal="0.580392 0.196078 0.866667" vertex_unreferenced="0 0 0" face_retopology="0.752941 0.368627 1 0.058824" nurb_uline="0.478431 0.047059 0.564706" nurb_vline="0.364706 0.211765 0.501961" nurb_sel_uline="0.882353 0.309804 1" nurb_sel_vline="0.768628 0.596078 0.941177" bone_pose="0.752941 0.368627 1" bone_pose_active="0.839216 0.584314 1" bone_solid="0.631373 0.541176 0.698039" bone_locked_weight="0.909804 0.078431 1 0.501961" before_current_frame="0.87451 0.203922 0.94902" after_current_frame="0.72549 0.321569 0.94902" bundle_solid="0.721569 0.631373 0.784314" camera_path="0 0 0" camera_passepartout="0 0 0" skin_root="0.670588 0.333333 0.705882" view_overlay="0 0 0" transform="0.94902 0.878431 1" outline_width="1" object_origin_size="6">
+      <space>
+        <ThemeSpaceGradient header="0.317647 0.2 0.4 0.701961" text="0.317647 0.2 0.4" text_hi="0.960784 0.878431 1">
+          <gradients>
+            <ThemeGradientColors background_type="SINGLE_COLOR" high_gradient="0.207843 0.145098 0.239216" gradient="0.164706 0.113725 0.188235">
+              </ThemeGradientColors>
+          </gradients>
+        </ThemeSpaceGradient>
+      </space>
+    </ThemeView3D>
+  </view_3d>
+  <graph_editor>
+    <ThemeGraphEditor grid="0.082353 0.058824 0.101961" vertex="0 0 0" vertex_select="0.878431 0.078431 1" vertex_active="0.94902 0.878431 1" vertex_size="6">
+      <space>
+        <ThemeSpaceGeneric back="0.164706 0.113725 0.188235" header="0.164706 0.113725 0.188235 0.701961" text="0.6 0.494118 0.65098" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeGraphEditor>
+  </graph_editor>
+  <file_browser>
+    <ThemeFileBrowser row_alternate="0.94902 0.878431 1 0.015686">
+      <space>
+        <ThemeSpaceGeneric back="0.137255 0.090196 0.156863" header="0.164706 0.113725 0.188235 0.701961" text="0.858824 0.764706 0.901961" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeFileBrowser>
+  </file_browser>
+  <nla_editor>
+    <ThemeNLAEditor grid="0.137255 0.098039 0.164706" active_action="0.537255 0.117647 0.6 0.4" active_action_unset="0.27451 0.105882 0.301961 0.301961" strips="0.043137 0.027451 0.05098" strips_selected="0.87451 0.078431 1" transition_strips="0.160784 0.117647 0.188235" transition_strips_selected="0.611765 0.235294 0.858824" meta_strips="0.215686 0.156863 0.258824" meta_strips_selected="0.411765 0.164706 0.588235" sound_strips="0.211765 0.172549 0.239216" sound_strips_selected="0.352941 0.14902 0.478431" tweak="0.670588 0.168627 0.952941" tweak_duplicate="0.776471 0.066667 0.85098" keyframe_border="0 0 0 1" keyframe_border_selected="0 0 0 1">
+      <space>
+        <ThemeSpaceGeneric back="0.164706 0.113725 0.188235" header="0.164706 0.113725 0.188235 0.701961" text="0.6 0.494118 0.65098" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeNLAEditor>
+  </nla_editor>
+  <dopesheet_editor>
+    <ThemeDopeSheet grid="0.070588 0.047059 0.086275" keyframe_border="0 0 0 1" keyframe_border_selected="0 0 0 1" keyframe_scale_factor="1" summary="0.290196 0.164706 0.301961 0.4" simulated_frames="0.309804 0.145098 0.447059 1">
+      <space>
+        <ThemeSpaceGeneric back="0.164706 0.113725 0.188235" header="0.164706 0.113725 0.188235 0.701961" text="0.6 0.494118 0.65098" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeDopeSheet>
+  </dopesheet_editor>
+  <image_editor>
+    <ThemeImageEditor grid="0.156863 0.113725 0.188235 1" vertex="0 0 0" vertex_select="0.878431 0.078431 1" vertex_size="3" face="0.94902 0.878431 1 0.039216" face_select="0.878431 0.078431 1 0.235294" face_mode_select="0 0 0 0" facedot_size="3" editmesh_active="0.94902 0.878431 1 0.25098" wire_edit="0.686275 0.596078 0.752941" edge_width="1" edge_select="0.878431 0.078431 1" scope_back="0.388235 0.305882 0.447059 1" preview_stitch_face="0.419608 0.039216 0.498039 0.2" preview_stitch_edge="0.607843 0.078431 1 0.2" preview_stitch_vert="0.627451 0.078431 1 0.2" preview_stitch_stitchable="0.662745 0.078431 1 1" preview_stitch_unstitchable="0.909804 0.078431 1 1" preview_stitch_active="0.866667 0.772549 0.882353 0.137255" uv_shadow="0.384314 0.301961 0.439216 1" metadatabg="0 0 0" metadatatext="0.94902 0.878431 1">
+      <space>
+        <ThemeSpaceGeneric back="0.164706 0.113725 0.188235" header="0.164706 0.113725 0.188235 0.701961" text="0.858824 0.764706 0.901961" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeImageEditor>
+  </image_editor>
+  <sequence_editor>
+    <ThemeSequenceEditor grid="0.156863 0.113725 0.188235" movie_strip="0.545098 0.403922 0.639216" movieclip_strip="0.533333 0.356863 0.560784" image_strip="0.462745 0.345098 0.54902" scene_strip="0.533333 0.443137 0.6" audio_strip="0.486275 0.356863 0.560784" effect_strip="0.45098 0.384314 0.501961" transition_strip="0.678431 0.505882 0.8" color_strip="0.564706 0.380392 0.6" meta_strip="0.521569 0.380392 0.6" mask_strip="0.541176 0.356863 0.560784" text_strip="0.596078 0.45098 0.623529" active_strip="0.94902 0.878431 1" selected_strip="0.882353 0.12549 1" keyframe_border="0 0 0 1" keyframe_border_selected="0 0 0 1" preview_back="0 0 0" metadatabg="0 0 0" metadatatext="0.94902 0.878431 1" row_alternate="0.94902 0.878431 1 0.019608">
+      <space>
+        <ThemeSpaceGeneric back="0.082353 0.054902 0.094118" header="0.164706 0.113725 0.188235 0.701961" text="0.6 0.494118 0.65098" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeSequenceEditor>
+  </sequence_editor>
+  <properties>
+    <ThemeProperties match="0.54902 0.313726 0.701961">
+      <space>
+        <ThemeSpaceGeneric back="0.164706 0.113725 0.188235" header="0.164706 0.113725 0.188235 0.701961" text="0.858824 0.764706 0.901961" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeProperties>
+  </properties>
+  <text_editor>
+    <ThemeTextEditor line_numbers="0.407843 0.32549 0.466667" line_numbers_background="0.094118 0.066667 0.113725" selected_text="0.254902 0.192157 0.301961" cursor="0.756863 0.411765 1" syntax_builtin="0.572549 0.239216 0.901961" syntax_symbols="0.929412 0.356863 1" syntax_special="0.423529 0.070588 0.615686" syntax_preprocessor="0.729412 0.486275 0.901961" syntax_reserved="0.705882 0.27451 0.768628" syntax_comment="0.513726 0.423529 0.576471" syntax_string="0.835294 0.486275 0.901961" syntax_numbers="0.682353 0.333333 0.901961">
+      <space>
+        <ThemeSpaceGeneric back="0.117647 0.078431 0.137255" header="0.164706 0.113725 0.188235 0.701961" text="0.858824 0.764706 0.901961" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeTextEditor>
+  </text_editor>
+  <node_editor>
+    <ThemeNodeEditor grid="0.058824 0.027451 0.078431" node_selected="0.823529 0.07451 0.929412" node_active="0.94902 0.878431 1" wire="0.082353 0.058824 0.101961 1" wire_inner="0.490196 0.4 0.552941" wire_select="0.94902 0.878431 1 0.701961" node_backdrop="0.156863 0.113725 0.188235 1" converter_node="0.380392 0.172549 0.513726" color_node="0.384314 0.160784 0.431373" group_node="0.235294 0.156863 0.278431" group_socket_node="0.094118 0.066667 0.113725" frame_node="0.047059 0.031373 0.058824 0.8" matte_node="0.341176 0.231373 0.352941" distor_node="0.317647 0.25098 0.356863" noodle_curving="4" grid_levels="3" dash_alpha="0.5" input_node="0.372549 0.231373 0.509804" output_node="0.196078 0.145098 0.243137" filter_node="0.258824 0.180392 0.317647" vector_node="0.411765 0.258824 0.513726" texture_node="0.431373 0.141176 0.47451" shader_node="0.321569 0.188235 0.396078" script_node="0.196078 0.133333 0.235294" geometry_node="0.329412 0.141176 0.447059" attribute_node="0.215686 0.12549 0.27451" simulation_zone="0.341176 0.266667 0.4 0.2" repeat_zone="0.431373 0.207843 0.462745 0.2" foreach_geometry_element_zone="0.388235 0.223529 0.498039 0.2">
+      <space>
+        <ThemeSpaceGeneric back="0.086275 0.058824 0.101961" header="0.086275 0.058824 0.101961 0.701961" text="0.858824 0.764706 0.901961" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeNodeEditor>
+  </node_editor>
+  <outliner>
+    <ThemeOutliner match="0.4 0.223529 0.498039" selected_highlight="0.235294 0.129412 0.301961" active="0.392157 0.223529 0.501961" selected_object="0.803922 0.07451 0.913726" active_object="0.890196 0.227451 1" edited_object="0.32549 0.039216 0.501961 0.4" row_alternate="0.94902 0.878431 1 0.015686">
+      <space>
+        <ThemeSpaceGeneric back="0.137255 0.090196 0.156863" header="0.137255 0.090196 0.156863 0.701961" text="0.713726 0.611765 0.764706" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeOutliner>
+  </outliner>
+  <info>
+    <ThemeInfo info_selected="0.423529 0.254902 0.537255" info_selected_text="0.94902 0.878431 1" info_error_text="0.94902 0.878431 1" info_warning_text="0.94902 0.878431 1" info_info_text="0.94902 0.878431 1" info_debug="0.431373 0.227451 0.576471 1" info_debug_text="0.94902 0.878431 1" info_property="0.305882 0.156863 0.4 1" info_property_text="0.94902 0.878431 1" info_operator="0.305882 0.156863 0.4 1" info_operator_text="0.94902 0.878431 1">
+      <space>
+        <ThemeSpaceGeneric back="0.098039 0.066667 0.113725" header="0.164706 0.113725 0.188235 0.701961" text="0.713726 0.611765 0.764706" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeInfo>
+  </info>
+  <preferences>
+    <ThemePreferences>
+      <space>
+        <ThemeSpaceGeneric back="0.164706 0.113725 0.188235" header="0.164706 0.113725 0.188235 0.701961" text="0.858824 0.764706 0.901961" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemePreferences>
+  </preferences>
+  <console>
+    <ThemeConsole line_output="0.796079 0.486275 1" line_input="0.894118 0.819608 0.94902" line_info="0.568627 0.066667 0.839216" line_error="0.682353 0.356863 1" cursor="0.756863 0.411765 1" select="0.94902 0.878431 1 0.188235">
+      <space>
+        <ThemeSpaceGeneric back="0.098039 0.066667 0.113725" header="0.164706 0.113725 0.188235 0.701961" text="0.858824 0.764706 0.901961" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeConsole>
+  </console>
+  <clip_editor>
+    <ThemeClipEditor grid="0.078431 0.054902 0.094118 1" marker_outline="0 0 0" marker="0.423529 0.039216 0.501961" active_marker="0.94902 0.878431 1" selected_marker="0.847059 0.078431 1" disabled_marker="0.454902 0.039216 0.498039" locked_marker="0.435294 0.34902 0.498039" path_before="0.909804 0.078431 1" path_after="0.627451 0.078431 1" path_keyframe_before="0.980392 0.788235 1" path_keyframe_after="0.913726 0.788235 1" metadatabg="0 0 0" metadatatext="0.94902 0.878431 1">
+      <space>
+        <ThemeSpaceGeneric back="0.164706 0.113725 0.188235" header="0.164706 0.113725 0.188235 0.701961" text="0.6 0.494118 0.65098" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeClipEditor>
+  </clip_editor>
+  <topbar>
+    <ThemeTopBar>
+      <space>
+        <ThemeSpaceGeneric back="0.082353 0.054902 0.094118" header="0.082353 0.054902 0.094118 0.701961" text="0.858824 0.764706 0.901961" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeTopBar>
+  </topbar>
+  <statusbar>
+    <ThemeStatusBar>
+      <space>
+        <ThemeSpaceGeneric back="0.164706 0.113725 0.188235" header="0.082353 0.054902 0.094118 0.701961" text="0.466667 0.364706 0.513726" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeStatusBar>
+  </statusbar>
+  <spreadsheet>
+    <ThemeSpreadsheet row_alternate="0.94902 0.878431 1 0.015686">
+      <space>
+        <ThemeSpaceGeneric back="0.137255 0.090196 0.156863" header="0.164706 0.113725 0.188235 0.701961" text="0.713726 0.611765 0.764706" text_hi="0.960784 0.878431 1">
+          </ThemeSpaceGeneric>
+      </space>
+    </ThemeSpreadsheet>
+  </spreadsheet>
+</Theme>
+  
+  
+  <ThemeStyle/>
+</bpy>
