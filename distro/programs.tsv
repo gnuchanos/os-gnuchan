@@ -1,0 +1,33 @@
+GnuChanGUI	GnuChanGUI	setup.py
+GnuChanTerm	GnuChanTerm	src/makefile.py makefile.py
+GnuChanFetch	GnuChanFetch	src/makefile.py makefile.py
+GnuChanRunner	gnuchanrunner	src/makefile.py makefile.py
+GnuChanWifi	GnuChanWifi	src/makefile.py makefile.py
+GnuChanNetworkManager	GnuChanNetworkManager	src/makefile.py makefile.py
+GnuChanBluetooth	gnuchanbluetooth	scripts/install.sh
+GnuChanDock	GnuChanDock	src/makefile.py makefile.py
+GnuChanBrowser	GnuChanBrowser	src/makefile.py makefile.py
+GnuChanSS	GnuChanSS	src/makefile.py makefile.py
+GnuChanLockScreen	GnuChanLockScreen	src/makefile.py makefile.py
+GnuChanNotification	GnuChanNotification	src/makefile.py makefile.py
+GnuChanScreenShoot	GnuChanScreenShoot	src/makefile.py makefile.py
+GnuChanSoftwareCenter	GnuChanSoftwareCenter	src/makefile.py makefile.py
+GnuChanImageViewer	GnuChanImageViewer	src/makefile.py makefile.py
+GnuChanTop	gnuchantop	src/makefile.py makefile.py
+GnuChanSettings	gnuchansettings	src/makefile.py makefile.py
+GnuChanWelcome	GnuChanWelcome	install.sh
+GnuChanSound	gnuchansound	install.sh
+GnuChanSoundRecord	GnuChanSoundRecord	src/makefile.py
+GnuChanDesktop	GnuChanDesktop	src/makefile.py
+GnuChanFileManager	GnuChanFileManager	makefile.py
+GnuChanTextEditor	GnuChanTextEditor	src/makefile.py makefile.py
+GnuChanDiskManager	GnuChanDiskManager	makefile.py
+GnuChanLancher	GnuChanLancher	src/makefile.py makefile.py
+GnuChanPlayer	GnuChanPlayer	src/makefile.py makefile.py
+GnuChanVideoEditor	GnuChanVideoEditor	src/makefile.py makefile.py
+GnuChanVideoPlayer	GnuChanVideoPlayer	src/makefile.py makefile.py
+GnuChanVideoRecorder	GnuChanVideoRecorder	src/makefile.py makefile.py
+GCL	gcl	src/makefile.py makefile.py
+GnuChanWM	GnuChanWM	src/makefile.py makefile.py
+GnuChanPlymouth	GnuChanPlymouth	makefile.py
+GnuChanDM	GnuChanDM	src/makefile.py makefile.py

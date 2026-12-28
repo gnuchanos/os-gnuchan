@@ -6,6 +6,7 @@ if [ "$#" -lt 2 ]; then
     exit 2
 fi
 
+manifest=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)/programs.tsv
 repositories=$1
 shift
 failed=0
@@ -16,23 +17,21 @@ for program do
         failed=1
         continue
     fi
-    case "$program" in
-        GnuChanGUI) set -- setup.py ;;
-        GnuChanBluetooth) set -- scripts/install.sh ;;
-        GnuChanSound|GnuChanWelcome) set -- install.sh ;;
-        GnuChanSoundRecord|GnuChanDesktop) set -- src/makefile.py ;;
-        GnuChanFileManager|GnuChanDiskManager|GnuChanPlymouth) set -- makefile.py ;;
-        *) set -- src/makefile.py makefile.py ;;
-    esac
+    entries=$(awk -F '\t' -v name="$program" '$1 == name { print $3; exit }' "$manifest")
+    if [ -z "$entries" ]; then
+        printf 'Unknown program: %s\n' "$program" >&2
+        failed=1
+        continue
+    fi
     found=0
-    for entry do
+    for entry in $entries; do
         if [ -f "$checkout/$entry" ]; then
             found=1
             break
         fi
     done
     if [ "$found" -eq 0 ]; then
-        printf 'No supported install entrypoint in %s (expected %s)\n' "$program" "$*" >&2
+        printf 'No supported install entrypoint in %s (expected %s)\n' "$program" "$entries" >&2
         failed=1
     fi
 done

@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+root=$(git rev-parse --show-toplevel)
+check=0
+while read -r local_ref local_oid remote_ref remote_oid; do
+    case "$local_oid" in
+        *[!0]*) ;;
+        *) continue ;;
+    esac
+    for file in distro/programs.tsv distro/check-push.py distro/validate-program-checkouts.sh .github/workflows/iso.yml; do
+        if ! git cat-file -e "$local_oid:$file" 2>/dev/null || ! git diff --quiet "$local_oid" -- "$file"; then
+            printf 'Pre-push: commit the current %s before pushing.\n' "$file" >&2
+            exit 1
+        fi
+    done
+    check=1
+done
+if [ "$check" -eq 1 ]; then
+    python3 "$root/distro/check-push.py"
+fi

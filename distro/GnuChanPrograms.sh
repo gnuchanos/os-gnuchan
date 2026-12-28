@@ -492,7 +492,7 @@ main() {
                 GnuChanSoftwareCenter|GnuChanImageViewer|GnuChanBluetooth|\
                 GnuChanSoundRecord|GnuChanTop|GnuChanSettings|\
                 GnuChanWelcome|GnuChanSound|GnuChanDesktop|\
-                GnuChanFileManager|GnuChanDiskManager|GnuChanLancher|GnuChanPlayer|\
+                GnuChanFileManager|GnuChanTextEditor|GnuChanDiskManager|GnuChanLancher|GnuChanPlayer|\
                 GnuChanVideoEditor|GnuChanVideoPlayer|GnuChanVideoRecorder|GCL|GnuChanGUI|\
                 GnuChanPlymouth|GnuChanWM|GnuChanDM)
                     selected="$selected $requested"

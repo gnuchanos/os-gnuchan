@@ -66,63 +66,20 @@ jobs:
           TOKEN: ${{ secrets.GNUCHAN_REPOS_TOKEN }}
         run: |
           set -eu
-          programs="
-          GnuChanGUI
-          GnuChanTerm
-          GnuChanFetch
-          GnuChanRunner
-          GnuChanWifi
-          GnuChanNetworkManager
-          GnuChanBluetooth
-          GnuChanDock
-          GnuChanBrowser
-          GnuChanSS
-          GnuChanLockScreen
-          GnuChanNotification
-          GnuChanScreenShoot
-          GnuChanSoftwareCenter
-          GnuChanImageViewer
-          GnuChanTop
-          GnuChanSettings
-          GnuChanWelcome
-          GnuChanSound
-          GnuChanSoundRecord
-          GnuChanDesktop
-          GnuChanFileManager
-          GnuChanTextEditor
-          GnuChanDiskManager
-          GnuChanLancher
-          GnuChanPlayer
-          GnuChanVideoEditor
-          GnuChanVideoPlayer
-          GnuChanVideoRecorder
-          GCL
-          GnuChanWM
-          GnuChanPlymouth
-          GnuChanDM
-          "
+          programs=$(cut -f 1 distro/programs.tsv)
           mkdir -p distro/repos
-          for name in $programs; do
-            repo="$name"
-            case "$name" in
-              GCL)              repo=gcl ;;
-              GnuChanBluetooth) repo=gnuchanbluetooth ;;
-              GnuChanRunner)    repo=gnuchanrunner ;;
-              GnuChanSettings)  repo=gnuchansettings ;;
-              GnuChanSound)     repo=gnuchansound ;;
-              GnuChanTop)       repo=gnuchantop ;;
-            esac
+          while IFS="$(printf '\t')" read -r name repo entries; do
             if [ -n "${TOKEN:-}" ]; then
               url="https://x-access-token:${TOKEN}@github.com/gnuchanos/${repo}.git"
             else
               url="https://github.com/gnuchanos/${repo}.git"
             fi
-            if git clone --depth 1 --quiet "$url" "distro/repos/$name" 2>/dev/null; then
+            if git clone --depth 1 --quiet "$url" "distro/repos/$name" </dev/null 2>/dev/null; then
               echo "fetched $name"
             else
               echo "::warning::could not fetch $name; the image will not carry it"
             fi
-          done
+          done < distro/programs.tsv
           sh distro/validate-program-checkouts.sh distro/repos $programs
 
       # THE BUILD RUNS IN A PRIVILEGED DEBIAN CONTAINER, and that is not a

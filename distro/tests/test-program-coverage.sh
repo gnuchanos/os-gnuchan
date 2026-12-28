@@ -31,6 +31,7 @@ GnuChanSound
 GnuChanSoundRecord
 GnuChanDesktop
 GnuChanFileManager
+GnuChanTextEditor
 GnuChanDiskManager
 GnuChanLancher
 GnuChanPlayer
@@ -47,6 +48,12 @@ actual=$(sh "$PROGRAMS_FILE" --list)
 expected=$(printf '%s\n' "$expected" | sed '/^$/d')
 [ "$actual" = "$expected" ] || {
     printf 'canonical program list differs from expected:\n%s\n' "$actual" >&2
+    exit 1
+}
+
+manifest=$(cut -f 1 "$DISTRO/programs.tsv")
+[ "$actual" = "$manifest" ] || {
+    printf 'programs.tsv differs from the canonical program list\n' >&2
     exit 1
 }
 
