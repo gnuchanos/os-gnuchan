@@ -193,80 +193,11 @@ jobs:
           ls -ld distro/_build
           ls -lh distro/_build/*.iso
 
-      # WHAT GOES IN THE RELEASE depends on ONE thing: whether the image fits in
-      # a single release file. GitHub refuses an asset of 2 GiB or more, so an
-      # image OVER that ceiling is the only case that has to be cut up - and an
-      # image that comes in UNDER it is published WHOLE, as one plainly named
-      # GnuchanOS-<version>-<architecture>.iso. Splitting an image that fits is a
-      # release whose download is a file called "...iso.00.part" for no reason at
-      # all, and that is the whole of this step: small image, one file; large
-      # image, numbered parts and a note; never both, never a part when a whole
-      # would do.
-      #
-      # Everything is gathered into release/ first, so the upload and the release
-      # publish ONE name that holds whatever this run produced - the plain ISO or
-      # the parts - without either of them having to know which it was.
       - name: Prepare the release files
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
         run: |
-          set -eu
-          version="${{ steps.version.outputs.version }}"
-          cd distro/_build
-          mkdir -p "$GITHUB_WORKSPACE/release"
-
-          # Find the ISO file (it could be GnuchanOS-trixie-amd64.iso or similar)
-          iso=$(find . -maxdepth 1 -name "GnuchanOS-*.iso" | head -n1)
-          if [ -z "$iso" ]; then
-            echo "the build produced no ISO in distro/_build" >&2
-            ls -la
-            exit 1
-          fi
-          echo "Found ISO: $iso"
-
-          # Include architecture in every release name so the two builds can
-          # be attached to the same version without collisions.
-          named="GnuchanOS-$version-64bit.iso"
-          size="$(stat -c %s "$iso")"
-          # 1900 MiB, under the 2 GiB ceiling with room for the asset's own
-          # metadata.
-          ceiling=$((1900 * 1024 * 1024))
-
-          if [ "$size" -le "$ceiling" ]; then
-            echo "$named is $((size / 1024 / 1024)) MiB - it fits one release file, publishing it whole"
-            cp "$iso" "$GITHUB_WORKSPACE/release/$named"
-            ( cd "$GITHUB_WORKSPACE/release" && sha256sum "$named" > "SHA256SUMS-64bit.txt" )
-          else
-            echo "$named is $((size / 1024 / 1024)) MiB - over the release ceiling, splitting it"
-            # --numeric-suffixes=1 and two digits: ...iso.part01, part02, ...
-            # ONE is the first part, and a two-digit field is what a person
-            # reads in order when they list the files beside each other.
-            split -b 1900M -d -a 2 --numeric-suffixes=1 \
-                  "$iso" "$GITHUB_WORKSPACE/release/$named.part"
-            # The glob is `.part*` and NOT `.part`, and that is a correction:
-            # split with --numeric-suffixes writes `...iso.part01`, `...part02`,
-            # etc., whose names END in `part01` - so a `*.part` pattern matches
-            # NONE of them. In a `set -e` shell an unmatched glob is passed
-            # through literally and sha256sum then fails on a file called
-            # "*.part", which aborts the whole step AFTER the hours-long build.
-            # `*.part*` matches every numbered part.
-            ( cd "$GITHUB_WORKSPACE/release" && sha256sum *.part* > "SHA256SUMS-64bit.txt" )
-            cat > "$GITHUB_WORKSPACE/release/REASSEMBLE-64bit.txt" <<EOF
-          GnuchanOS $version (64-bit) - the live ISO, shipped in parts.
-
-          A single release file may not be 2 GiB or more, and this image is
-          larger than that, so it is cut into numbered parts. Put them back
-          together, IN ORDER, into one file:
-
-              cat $named.part* > $named
-
-          Then check the parts you downloaded:
-
-              sha256sum -c SHA256SUMS-64bit.txt
-
-          Write the rejoined image to a USB stick with dd or balenaEtcher.
-          EOF
-          fi
-
-          ls -lh "$GITHUB_WORKSPACE/release"
+          sh distro/prepare-release.sh distro/_build "$RELEASE_VERSION" "$GITHUB_WORKSPACE/release"
 
       - name: Upload the release files
         uses: actions/upload-artifact@v4
@@ -274,9 +205,8 @@ jobs:
           name: gnuchanos-iso-64bit
           path: release/
           if-no-files-found: error
-          # The files are an already-compressed squashfs image (or pieces of
-          # one), so the artifact's own zip pass gains nothing and only spends
-          # time on gigabytes. Off, so the upload is a copy.
+          # The ISO already contains compressed data.
+          # Skip additional compression during artifact upload.
           compression-level: 0
 
       - name: Upload build logs
@@ -349,8 +279,7 @@ jobs:
       # which is what makes the whole job safe to run again after a failure
       # anywhere before this point.
       #
-      # The release files are attached. The image is either one GnuchanOS-<version>-64bit.iso
-      # or numbered parts, with checksum and reassembly files.
+      # Attach the complete ISO and its SHA-256 checksum.
       - name: Publish the release
         if: steps.check.outputs.exists == 'false'
         uses: softprops/action-gh-release@v2
