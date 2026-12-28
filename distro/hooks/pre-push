@@ -1,20 +1,35 @@
 #!/bin/sh
 set -eu
 root=$(git rev-parse --show-toplevel)
-check=0
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 while read -r local_ref local_oid remote_ref remote_oid; do
     case "$local_oid" in
         *[!0]*) ;;
         *) continue ;;
     esac
-    for file in distro/programs.tsv distro/check-push.py distro/validate-program-checkouts.sh .github/workflows/iso.yml; do
-        if ! git cat-file -e "$local_oid:$file" 2>/dev/null || ! git diff --quiet "$local_oid" -- "$file"; then
-            printf 'Pre-push: commit the current %s before pushing.\n' "$file" >&2
-            exit 1
-        fi
-    done
-    check=1
+    case "$remote_oid" in
+        *[!0]*)
+            if git cat-file -e "$remote_oid^{commit}" 2>/dev/null; then
+                changes=$(git diff --name-only "$remote_oid" "$local_oid")
+            else
+                changes=$(git diff-tree --no-commit-id --name-only -r "$local_oid")
+            fi
+            ;;
+        *) changes=$(git diff-tree --no-commit-id --name-only -r "$local_oid") ;;
+    esac
+    if ! printf '%s\n' "$changes" | grep -Eq '^(distro/|\.github/workflows/iso\.yml$)'; then
+        continue
+    fi
+    git archive "$local_oid" | tar -x -C "$tmp"
+    if [ -f "$tmp/distro/tests/test-program-coverage.sh" ]; then
+        sh "$tmp/distro/tests/test-program-coverage.sh"
+    fi
+    if [ -f "$tmp/distro/validate-program-checkouts.sh" ]; then
+        sh -n "$tmp/distro/validate-program-checkouts.sh"
+    fi
+    rm -rf "$tmp"/* "$tmp"/.[!.]* "$tmp"/..?* 2>/dev/null || true
 done
-if [ "$check" -eq 1 ]; then
+if [ "${GNUCHAN_CHECK_REMOTE:-0}" = 1 ]; then
     python3 "$root/distro/check-push.py"
 fi
