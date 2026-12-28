@@ -76,11 +76,29 @@ if match is None:
     raise SystemExit(f"error: no gcl_autostart.all list in {path}")
 
 body = match.group(2)
+
+# Start the screenshot service explicitly, including on older WM configurations.
+screenshot_entry = re.compile(
+    r'(?m)^[ \t]*"GnuChanScreenShoot(?:[ \t]+--daemon)?"[ \t]*,?[ \t]*(?:#.*)?$'
+)
+seen_screenshot = False
+
+def normalize_screenshot(entry_match):
+    global seen_screenshot
+    if seen_screenshot:
+        return ""
+    seen_screenshot = True
+    return '    "GnuChanScreenShoot --daemon",'
+
+body = screenshot_entry.sub(normalize_screenshot, body)
+if not seen_screenshot:
+    body += '    "GnuChanScreenShoot --daemon",\n'
+
 entry = '"GnuChanWelcome --first-run"'
 if not re.search(r'(?m)^[ \t]*"GnuChanWelcome --first-run"\s*,?[ \t]*(?:#.*)?$', body):
     body += f"    {entry},\n"
-    text = text[:match.start(2)] + body + text[match.end(2):]
-    path.write_text(text, encoding="utf-8")
+text = text[:match.start(2)] + body + text[match.end(2):]
+path.write_text(text, encoding="utf-8")
 PY
 chown "$LIVE_USER":"$(id -gn "$LIVE_USER")" "$WM_CONFIG"
 log "added the first-run Welcome guide to the desktop session"

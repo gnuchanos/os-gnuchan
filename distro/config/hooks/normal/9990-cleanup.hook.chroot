@@ -75,8 +75,10 @@ fi
 # to the live user (see the programs hook).
 [ -x /usr/local/bin/GnuChanWM ] ||
     { log "ERROR: GnuChanWM is missing from the finished image"; exit 1; }
+[ -x /usr/local/bin/GnuChanScreenShoot ] ||
+    { log "ERROR: GnuChanScreenShoot is missing from the finished image"; exit 1; }
 [ -f /home/gnuchanos/.config/GnuChanWM/GnuChanWM.conf ] &&
-grep -Fq '"GnuChanScreenShoot"' \
+grep -Fq '"GnuChanScreenShoot --daemon"' \
     /home/gnuchanos/.config/GnuChanWM/GnuChanWM.conf ||
     { log "ERROR: screenshot hotkey daemon is not in the live session autostart"; exit 1; }
 [ -x /usr/local/bin/GnuChanDM ] ||
