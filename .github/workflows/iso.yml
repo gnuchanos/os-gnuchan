@@ -89,6 +89,7 @@ jobs:
           GnuChanSoundRecord
           GnuChanDesktop
           GnuChanFileManager
+          GnuChanTextEditor
           GnuChanDiskManager
           GnuChanLancher
           GnuChanPlayer
@@ -122,6 +123,7 @@ jobs:
               echo "::warning::could not fetch $name; the image will not carry it"
             fi
           done
+          sh distro/validate-program-checkouts.sh distro/repos $programs
 
       # THE BUILD RUNS IN A PRIVILEGED DEBIAN CONTAINER, and that is not a
       # convenience. build.sh is Debian-only on purpose: it installs with
