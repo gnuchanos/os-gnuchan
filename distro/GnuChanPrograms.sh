@@ -149,6 +149,7 @@ ensure_tools() {
     okay=0
     command -v git >/dev/null 2>&1 || ensure_tool git git || okay=1
     command -v python3 >/dev/null 2>&1 || ensure_tool python3 python3 || okay=1
+    command -v cmake >/dev/null 2>&1 || ensure_tool cmake cmake || okay=1
     # ca-certificates is what makes the https clone verifiable; without it a
     # clone fails with a certificate error that looks like a missing program.
     if [ ! -d /etc/ssl/certs ] || [ -z "$(ls -A /etc/ssl/certs 2>/dev/null)" ]; then

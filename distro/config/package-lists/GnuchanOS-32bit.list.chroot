@@ -61,6 +61,7 @@ fonts-liberation2
 
 # --- the tools the Gnuchan programs are built with ---
 build-essential
+cmake
 pkg-config
 python3
 python3-setuptools
